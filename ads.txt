@@ -1,0 +1,4 @@
+# ads.txt · IronForge Barbell
+# Sustituye pub-0000000000000000 por tu ID de editor real de Google AdSense.
+# El ID aparece en AdSense > Cuenta > Información de la cuenta.
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

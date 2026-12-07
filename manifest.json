@@ -1,0 +1,55 @@
+{
+  "name": "IronForge Barbell — Calculadora de fuerza",
+  "short_name": "IronForge",
+  "description": "Calculadora de carga exacta, RPE/RIR, 1RM, progresiones, calentamiento, DOTS/IPF GL/Wilks y biblioteca de 183 ejercicios.",
+  "id": "/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a0a0c",
+  "theme_color": "#0a0a0c",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["health", "fitness", "sports"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Calculadora de carga",
+      "short_name": "Carga",
+      "url": "./#carga",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "RPE / 1RM",
+      "short_name": "RPE",
+      "url": "./#rpe",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Puntos oficiales",
+      "short_name": "Puntos",
+      "url": "./#puntos",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

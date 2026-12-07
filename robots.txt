@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+
+# Sustituye el dominio por el definitivo antes de publicar.
+Sitemap: https://ironforgebarbell.com/sitemap.xml

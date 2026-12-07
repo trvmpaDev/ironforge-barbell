@@ -6,34 +6,49 @@
   <title>IronForge Barbell — Barras, Ejercicios, Carga, RPE/RIR, 1RM, Progresiones, Puntos Oficiales & Federaciones</title>
   
   <meta name="description" content="Plataforma integral de fuerza: calculadora visual de carga con Buffalo Bar, Safety Bar, Swiss Bar, Trap Bar y 22 barras; enciclopedia de 183 ejercicios y 55 implementos; RPE/RIR, 1RM, progresiones, calentamiento, DOTS/IPF GL/Wilks y federaciones.">
+  <meta name="author" content="Gustavo Figueroa Olmos">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="keywords" content="calculadora de barra, RPE, RIR, 1RM, powerlifting, DOTS, IPF GL, Wilks, Smolov, Wendler 5/3/1, Calentamiento, ejercicios de fuerza">
   <meta name="theme-color" content="#0a0a0c">
+  <link rel="canonical" href="https://ironforgebarbell.com/">
 
+  <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IronForge Barbell">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="IronForge Barbell — Calculadora de fuerza, RPE/1RM y puntos oficiales">
+  <meta property="og:description" content="Calcula la carga exacta de tu barra, estima tu 1RM con RPE/RIR, genera progresiones y calentamientos, y compara tus puntos DOTS, IPF GL y Wilks. Gratis y sin registro.">
+  <meta property="og:url" content="https://ironforgebarbell.com/">
+  <meta property="og:image" content="https://ironforgebarbell.com/og-image.png">
+  <meta property="og:image:secure_url" content="https://ironforgebarbell.com/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IronForge Barbell: calculadora de carga, RPE/1RM y puntos de powerlifting">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IronForge Barbell — Calculadora de fuerza, RPE/1RM y puntos oficiales">
+  <meta name="twitter:description" content="Carga de barra, RPE/RIR, 1RM, progresiones Smolov/Bilbo/5/3/1, calentamiento inteligente y DOTS/IPF GL/Wilks. Gratis y sin registro.">
+  <meta name="twitter:image" content="https://ironforgebarbell.com/og-image.png">
+  <meta name="twitter:image:alt" content="IronForge Barbell — plataforma integral de fuerza">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="IronForge">
+  <meta name="application-name" content="IronForge Barbell">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="tailwind.css">
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#eff6ff',
-              500: '#3b82f6',
-              600: '#2563eb',
-              700: '#1d4ed8',
-            },
-            dotsPink: '#ff2d78',
-            ipfBlue: '#38bdf8'
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons (local) -->
+  <script src="lucide.min.js"></script>
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap');
@@ -79,6 +94,89 @@
     .glow-titan { box-shadow: 0 0 35px -5px rgba(239, 68, 68, 0.35); }
     .glow-colossus { box-shadow: 0 0 30px -5px rgba(56, 189, 248, 0.35); }
   </style>
+
+  <!-- Datos estructurados: WebApplication + FAQPage (Fase 2) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://ironforgebarbell.com/#webapp",
+        "name": "IronForge Barbell",
+        "url": "https://ironforgebarbell.com/",
+        "description": "Calculadora gratuita de carga de barra, RPE/RIR, 1RM, progresiones de fuerza, calentamiento, puntos DOTS/IPF GL/Wilks y enciclopedia de 183 ejercicios y 55 implementos.",
+        "applicationCategory": "HealthApplication",
+        "applicationSubCategory": "Fitness, Powerlifting, Strength Training",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requiere JavaScript y un navegador moderno",
+        "inLanguage": "es",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Calculadora visual de carga con 22 tipos de barra y discos IPF o comerciales",
+          "Estimador de 1RM con RPE, RIR y siete fórmulas",
+          "Progresiones Smolov Jr, Método Bilbo y Wendler 5/3/1",
+          "Puntos DOTS, IPF GL Points y Wilks con categoría de peso",
+          "Calentamiento inteligente ajustado al inventario de discos",
+          "Enciclopedia de 183 ejercicios, 55 implementos y 22 barras",
+          "Guía comparativa de federaciones de powerlifting",
+          "Conversor kg/lb y tabla de hitos"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://ironforgebarbell.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cómo se calcula la carga de la barra?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La app resta el peso de la barra y de los seguros al objetivo, divide el resultado entre las dos mangas y reparte los discos habilitados de mayor a menor peso. Si el inventario no permite el peso exacto, muestra la carga real más cercana marcada como ajustada al inventario."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo se calcula el 1RM con RPE y RIR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La escala RPE de Mike Tuchscherer asigna un porcentaje del 1RM a cada combinación de repeticiones y esfuerzo. El 1RM estimado se obtiene dividiendo el peso levantado entre ese porcentaje. El RIR se convierte a RPE con la fórmula RPE = 10 menos RIR, y el resultado se contrasta con Brzycki y Lombardi."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué son Smolov Jr, Método Bilbo y Wendler 5/3/1?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Smolov Jr es un microciclo de tres semanas y cuatro sesiones semanales con 6x6 al 70%, 7x5 al 75%, 8x4 al 80% y 10x3 al 85%. El Método Bilbo usa una serie única al fallo sobre un porcentaje del 1RM seguida de back-off. Wendler 5/3/1 trabaja con un Training Max del 90% y combina semanas de 3x5, 3x3, 5/3/1 y descarga."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo se calculan DOTS, IPF GL y Wilks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Las tres fórmulas convierten el total de sentadilla, banca y peso muerto en una puntuación relativa al peso corporal. DOTS es el sistema de IPL y WRPF, IPF GL Points es la fórmula oficial de la IPF para RAW y Wilks es la fórmula clásica. Sus puntuaciones no son intercambiables."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo se genera la rampa de calentamiento?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La rampa parte de la carga objetivo y aplica porcentajes progresivos según la estrategia elegida: Clásico 40/55/70/85/95%, Express 60/80/95% o Específico 50/70/85/95%. Cada paso se redondea al inventario real de discos y barra y los ajustes se marcan con una tilde."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="bg-slate-50 dark:bg-neutral-950 text-neutral-800 dark:text-neutral-100 min-h-screen flex flex-col selection:bg-blue-600 selection:text-white transition-colors duration-200">
 
@@ -196,6 +294,20 @@
           <svg id="barbellSvg" viewBox="0 0 900 240" class="w-full max-w-5xl h-auto select-none transition-all duration-300"></svg>
         </div>
         <div id="sidePlateBadges" class="flex flex-wrap items-center justify-center gap-2 mt-4 w-full"></div>
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 w-full">
+          <button type="button" onclick="exportBarbellPng()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-blue-500/40 bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 dark:text-blue-400 text-[11px] font-bold transition-colors">
+            <i data-lucide="image-down" class="w-3.5 h-3.5"></i>
+            <span>Exportar PNG</span>
+          </button>
+          <button type="button" onclick="shareBarbellPng()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 text-[11px] font-bold transition-colors">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span>Compartir PNG</span>
+          </button>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 text-[10px] font-bold text-neutral-500 dark:text-neutral-400 cursor-pointer select-none">
+            <input type="checkbox" id="barbellPngLabel" checked class="rounded border-neutral-300 dark:border-neutral-700 text-blue-600 focus:ring-0">
+            <span>Etiqueta de peso</span>
+          </label>
+        </div>
       </div>
 
       <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-6 bg-neutral-50/50 dark:bg-neutral-900/40">
@@ -223,7 +335,7 @@
         <div class="flex flex-col justify-between">
           <div>
             <div class="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1">Carga Efectiva en Barra</div>
-            <div class="flex items-baseline space-x-2">
+            <div class="flex items-baseline space-x-2" aria-live="polite" aria-atomic="true">
               <span id="actualTotalWeight" class="text-3xl font-extrabold text-blue-600 dark:text-blue-400 font-mono-num">0.0</span>
               <span id="actualUnitLabel" class="text-sm font-bold text-neutral-500 dark:text-neutral-400">KG</span>
               <span id="weightDiffNotice" class="text-xs font-medium text-amber-500 dark:text-amber-400 ml-2 hidden">(Ajustado al inventario)</span>
@@ -243,6 +355,27 @@
             </button>
           </div>
         </div>
+      </div>
+
+      <!-- Fase 3 · Modo transición de discos -->
+      <div class="border-t border-neutral-200 dark:border-neutral-800 px-4 sm:px-6 py-3 bg-white dark:bg-neutral-900/60">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-start gap-2">
+            <span class="text-base leading-none mt-0.5" aria-hidden="true">🔄</span>
+            <div>
+              <div class="text-[11px] font-black uppercase tracking-wider text-neutral-700 dark:text-neutral-300">Modo transición de discos</div>
+              <div id="transitionSummary" class="text-[11px] text-neutral-500 dark:text-neutral-400">Fija la carga actual y luego introduce la nueva para ver qué discos quitar y poner.</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="commitCurrentLoad()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blue-500/40 bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[11px] font-bold hover:bg-blue-500/20 transition-colors">
+              <i data-lucide="pin" class="w-3.5 h-3.5"></i>
+              <span>Fijar carga actual</span>
+            </button>
+            <button id="clearTransitionBtn" type="button" onclick="clearCommittedLoad()" class="hidden px-3 py-1.5 rounded-lg border border-neutral-300 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 text-[11px] font-bold hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">Limpiar</button>
+          </div>
+        </div>
+        <div id="transitionDetails" class="hidden mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </div>
 
       <div id="plateInventoryDrawer" class="hidden border-t border-neutral-200 dark:border-neutral-800 p-4 sm:p-6 bg-neutral-50 dark:bg-neutral-950/80">
@@ -277,7 +410,24 @@
         </div>
         <div id="platesCheckboxesContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-8 gap-2.5"></div>
       </div>
+
+      <details class="info-details">
+        <summary>¿Cómo se calcula la carga de la barra?</summary>
+        <div class="info-details__body">
+          <p>La app resta el peso de la barra y de los seguros al objetivo, divide el resultado entre las dos mangas y reparte los discos habilitados de mayor a menor peso. Si tu inventario no permite el peso exacto, muestra la carga real más cercana y la marca con el aviso <strong>“Ajustado al inventario”</strong>.</p>
+          <p><strong>Ejemplo:</strong> para 100 kg con una barra olímpica de 20 kg y seguros de competición de 5 kg el par, quedan 37,5 kg por manga. La app busca la combinación de discos que más se acerque a esa cifra sin superar el límite de 600 kg de la barra.</p>
+        </div>
+      </details>
     </section>
+
+    <!-- Espacio publicitario 1 · altura reservada para evitar CLS -->
+    <aside class="ad-slot" aria-label="Espacio publicitario">
+      <div class="ad-slot__frame">
+        <span>Publicidad</span>
+        <span>Espacio reservado 970 × 250 · Google AdSense</span>
+        <!-- AdSense: pega aquí el bloque <ins class="adsbygoogle" ...> cuando la cuenta esté aprobada. -->
+      </div>
+    </aside>
 
     <!-- SECCIÓN 2: ESTIMADOR DE ESFUERZO & 1RM (RPE Y RIR SEPARADOS) -->
     <section id="section-effort" class="scroll-mt-32 bg-white dark:bg-neutral-900/90 rounded-2xl border border-neutral-200 dark:border-neutral-800 shadow-xl overflow-hidden backdrop-blur-sm transition-colors duration-200">
@@ -429,6 +579,14 @@
           </div>
         </div>
       </div>
+
+      <details class="info-details">
+        <summary>¿Cómo se calcula el 1RM con RPE y RIR?</summary>
+        <div class="info-details__body">
+          <p>La escala RPE (Rate of Perceived Exertion) de Mike Tuchscherer asigna un porcentaje del 1RM a cada combinación de repeticiones y esfuerzo. El 1RM estimado se obtiene dividiendo el peso levantado entre ese porcentaje. Por ejemplo, 100 kg × 5 reps a RPE 8 equivalen aproximadamente al 86,3% del 1RM, es decir, unos 115,9 kg.</p>
+          <p>El RIR (Repeticiones en Reserva) se convierte a RPE con la fórmula <strong>RPE = 10 − RIR</strong>. Un RIR 0 es fallo absoluto (RPE 10) y un RIR 3 deja tres repeticiones disponibles (RPE 7). El resultado oficial RTS se contrasta con Brzycki (conservador) y Lombardi (optimista) para obtener un rango realista.</p>
+        </div>
+      </details>
     </section>
 
     <!-- SECCIÓN 3: PROGRESIONES EN TARJETAS LIMPIAS (SMOLOV, BILBO, 5/3/1) -->
@@ -472,6 +630,24 @@
                 class="w-full bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 rounded-xl px-3.5 py-2 text-lg font-bold text-neutral-900 dark:text-white font-mono-num focus:outline-none focus:border-amber-500 shadow-inner">
               <span class="absolute right-3.5 top-2.5 text-xs font-bold text-neutral-400 unitText">KG</span>
             </div>
+            <div class="mt-2 grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="shareProgression()" class="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-[11px] font-bold text-neutral-700 dark:text-neutral-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors" title="Compartir rutina">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                <span>Compartir</span>
+              </button>
+              <button type="button" onclick="copyProgressionSummary()" class="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-[11px] font-bold text-neutral-700 dark:text-neutral-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors" title="Copiar resumen de la rutina">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copiar</span>
+              </button>
+              <button type="button" onclick="exportProgressionTxt()" class="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-[11px] font-bold text-neutral-700 dark:text-neutral-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors" title="Descargar plan en texto">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                <span>.txt</span>
+              </button>
+              <button type="button" onclick="exportProgressionCsv()" class="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-[11px] font-bold text-neutral-700 dark:text-neutral-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors" title="Descargar plan en CSV para hoja de cálculo">
+                <i data-lucide="table" class="w-3.5 h-3.5"></i>
+                <span>.csv</span>
+              </button>
+            </div>
           </div>
 
           <div id="progDynamicSelectContainer">
@@ -512,10 +688,28 @@
       <div class="p-4 sm:p-6">
         <div id="progressionCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
       </div>
+
+      <details class="info-details">
+        <summary>¿Qué son Smolov Jr, Método Bilbo y Wendler 5/3/1?</summary>
+        <div class="info-details__body">
+          <p><strong>Smolov Jr</strong> es un microciclo de tres semanas y cuatro sesiones semanales con mucho volumen: 6×6 al 70%, 7×5 al 75%, 8×4 al 80% y 10×3 al 85%. Cada semana suma 2,5 kg (5 lb) para forzar la adaptación.</p>
+          <p>El <strong>Método Bilbo</strong> propone una serie única de activación concéntrica a máximas repeticiones (RIR 0) sobre un porcentaje del 1RM, seguida de series de back-off y accesoria para completar el estímulo.</p>
+          <p><strong>Wendler 5/3/1</strong> trabaja con un Training Max del 90% del 1RM real. Cada mes combina semanas de 3×5, 3×3 y 5/3/1 con una serie AMRAP, más una semana de descarga al 40–60% del Training Max.</p>
+        </div>
+      </details>
     </section>
 
+    <!-- Espacio publicitario 2 · altura reservada para evitar CLS -->
+    <aside class="ad-slot" aria-label="Espacio publicitario">
+      <div class="ad-slot__frame">
+        <span>Publicidad</span>
+        <span>Espacio reservado 970 × 250 · Google AdSense</span>
+        <!-- AdSense: pega aquí el bloque <ins class="adsbygoogle" ...> cuando la cuenta esté aprobada. -->
+      </div>
+    </aside>
+
     <!-- SECCIÓN 4: RENDIMIENTO RELATIVO & PUNTOS OFICIALES (DOTS, IPF GL, WILKS) -->
-    <section class="bg-white dark:bg-neutral-900/90 rounded-2xl border border-neutral-200 dark:border-neutral-800 shadow-xl overflow-hidden backdrop-blur-sm transition-colors duration-200">
+    <section id="section-points" class="scroll-mt-32 bg-white dark:bg-neutral-900/90 rounded-2xl border border-neutral-200 dark:border-neutral-800 shadow-xl overflow-hidden backdrop-blur-sm transition-colors duration-200">
       <div class="p-4 sm:p-6 border-b border-neutral-200 dark:border-neutral-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="flex items-center space-x-3">
           <div class="w-9 h-9 rounded-xl bg-pink-500/20 text-pink-500 dark:text-pink-400 flex items-center justify-center font-bold">
@@ -601,7 +795,7 @@
 
           <div class="flex items-center justify-between p-4 rounded-xl bg-neutral-100 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
             <span class="text-xs font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Total Powerlifting</span>
-            <div class="flex items-baseline space-x-1.5">
+            <div class="flex items-baseline space-x-1.5" aria-live="polite" aria-atomic="true">
               <span id="dotsTotalDisplay" class="text-2xl font-black text-neutral-900 dark:text-white font-mono-num">0.0</span>
               <span class="text-xs font-bold text-neutral-400 unitText">KG</span>
             </div>
@@ -662,8 +856,54 @@
               </div>
             </div>
           </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" onclick="sharePointsResult()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold shadow-sm transition-colors">
+              <i data-lucide="share-2" class="w-4 h-4"></i>
+              <span>Compartir</span>
+            </button>
+            <button type="button" onclick="copyPointsSummary()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-pink-500/40 bg-pink-500/10 hover:bg-pink-500/20 text-pink-600 dark:text-pink-400 text-xs font-bold transition-colors">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>Copiar resumen</span>
+            </button>
+          </div>
         </div>
       </div>
+
+      <!-- Fase 3 · Planificador de intentos de competición -->
+      <div class="border-t border-neutral-200 dark:border-neutral-800 p-4 sm:p-6 bg-neutral-50/60 dark:bg-neutral-950/30">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="flex items-start gap-2">
+            <span class="text-base leading-none mt-0.5" aria-hidden="true">🎯</span>
+            <div>
+              <h3 class="text-sm font-black uppercase tracking-wider text-neutral-800 dark:text-neutral-200">Planificador de intentos</h3>
+              <p class="text-[11px] text-neutral-500 dark:text-neutral-400">Basado en tus mejores marcas de SQ / BP / DL. Ajusta la estrategia según cómo llegues al día de competición.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="attemptStrategySelect" class="text-[10px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Estrategia</label>
+            <select id="attemptStrategySelect" onchange="renderAttemptPlanner()" class="bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-pink-500">
+              <option value="conservative">Conservador · 90/96/100%</option>
+              <option value="standard" selected>Estándar · 92/97/102%</option>
+              <option value="aggressive">Agresivo · 94/99/104%</option>
+            </select>
+            <button type="button" onclick="copyAttemptPlan()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-[11px] font-bold text-neutral-700 dark:text-neutral-300 hover:text-pink-600 dark:hover:text-pink-400 transition-colors" title="Copiar plan de intentos">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copiar</span>
+            </button>
+          </div>
+        </div>
+        <div id="attemptPlannerGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <p class="mt-3 text-[10px] text-neutral-500 dark:text-neutral-400 leading-snug">Los porcentajes son una guía: el tercer intento nunca debe superar lo que has movido en entrenamiento con técnica sólida. Redondeo al disco más cercano según la unidad activa.</p>
+      </div>
+
+      <details class="info-details">
+        <summary>¿Cómo se calculan DOTS, IPF GL y Wilks?</summary>
+        <div class="info-details__body">
+          <p>Las tres fórmulas convierten el total de sentadilla, banca y peso muerto en una puntuación relativa al peso corporal, para poder comparar atletas de distintas categorías. <strong>DOTS</strong> es el sistema de IPL/WRPF; <strong>IPF GL Points</strong> es la fórmula oficial de la IPF para RAW; <strong>Wilks</strong> es la fórmula clásica todavía usada en muchas competiciones.</p>
+          <p>El total se calcula como SQ + BP + DL. Cada fórmula aplica coeficientes polinómicos o exponenciales distintos, por lo que <strong>sus puntuaciones no son intercambiables</strong>: 80 puntos DOTS no equivalen a 80 puntos IPF GL. La clasificación mostrada (Iniciación, Intermedio, Avanzado, Élite, Clase Mundial) es orientativa y se basa en IPF GL.</p>
+        </div>
+      </details>
     </section>
 
     <!-- SECCIÓN 5: EVALUADOR DE REPETICIONES & TIER DE PODER -->
@@ -679,7 +919,7 @@
           </div>
         </div>
 
-        <div id="godBadge" class="self-start sm:self-auto px-4 py-1.5 rounded-full text-xs font-black tracking-widest uppercase border bg-neutral-100 dark:bg-zinc-800 text-neutral-600 dark:text-zinc-400 border-neutral-300 dark:border-zinc-700 transition-all duration-300">
+        <div id="godBadge" aria-live="polite" aria-atomic="true" class="self-start sm:self-auto px-4 py-1.5 rounded-full text-xs font-black tracking-widest uppercase border bg-neutral-100 dark:bg-zinc-800 text-neutral-600 dark:text-zinc-400 border-neutral-300 dark:border-zinc-700 transition-all duration-300">
           SIN CLASIFICAR
         </div>
       </div>
@@ -717,7 +957,7 @@
 
         <div class="bg-neutral-50 dark:bg-neutral-950/80 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-4 flex flex-col justify-center items-center text-center">
           <span class="text-[10px] font-black uppercase tracking-wider text-neutral-500 dark:text-neutral-400">1RM Estimado (Epley)</span>
-          <div class="text-2xl font-black text-neutral-900 dark:text-white mt-0.5 font-mono-num">
+          <div class="text-2xl font-black text-neutral-900 dark:text-white mt-0.5 font-mono-num" aria-live="polite" aria-atomic="true">
             <span id="eval1RM" class="text-pink-500 dark:text-pink-400">0.0</span> <span class="text-xs font-semibold text-neutral-400 unitText">KG</span>
           </div>
           <span id="brzyckiRM" class="text-[9px] text-neutral-500 font-semibold font-mono-num">Brzycki: 0.0 kg</span>
@@ -758,6 +998,25 @@
             <span>Dios Primigenio</span>
           </div>
         </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <button type="button" onclick="shareTierResult()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-pink-500/40 bg-pink-500/10 hover:bg-pink-500/20 text-pink-600 dark:text-pink-400 text-xs font-bold transition-colors">
+          <i data-lucide="share-2" class="w-4 h-4"></i>
+          <span>Compartir</span>
+        </button>
+        <button type="button" onclick="copyTierSummary()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 text-xs font-bold transition-colors">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>Copiar resumen</span>
+        </button>
+        <button type="button" onclick="exportTierImage('sticker')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold shadow-sm transition-colors">
+          <i data-lucide="sticker" class="w-4 h-4"></i>
+          <span>Sticker PNG</span>
+        </button>
+        <button type="button" onclick="exportTierImage('story')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-xs font-bold shadow-sm transition-colors">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <span>Tarjeta 1080×1920</span>
+        </button>
       </div>
     </section>
 
@@ -848,7 +1107,24 @@
           </div>
         </div>
       </div>
+
+      <details class="info-details">
+        <summary>¿Cómo se genera la rampa de calentamiento?</summary>
+        <div class="info-details__body">
+          <p>La rampa parte de tu carga objetivo y aplica porcentajes progresivos según la estrategia elegida: Clásico (40/55/70/85/95%), Express (60/80/95%) o Específico para días fuertes (50/70/85/95%). Cada paso se redondea al inventario real de discos y barra, de modo que el peso mostrado es el que realmente puedes cargar.</p>
+          <p>La tabla incluye la barra vacía como primer paso y la serie efectiva al 100% como último. Los valores marcados con <strong>~</strong> indican que tu inventario no permite el peso exacto y se ha ajustado a la combinación más cercana. El descanso sugerido es configurable entre 60 y 180 segundos.</p>
+        </div>
+      </details>
     </section>
+
+    <!-- Espacio publicitario 3 · altura reservada para evitar CLS -->
+    <aside class="ad-slot" aria-label="Espacio publicitario">
+      <div class="ad-slot__frame">
+        <span>Publicidad</span>
+        <span>Espacio reservado 970 × 250 · Google AdSense</span>
+        <!-- AdSense: pega aquí el bloque <ins class="adsbygoogle" ...> cuando la cuenta esté aprobada. -->
+      </div>
+    </aside>
 
     <!-- SECCIÓN 5.6: ENCICLOPEDIA DE IMPLEMENTOS Y EJERCICIOS -->
     <section id="section-exercises" class="scroll-mt-32 bg-white dark:bg-neutral-900/90 rounded-2xl border border-neutral-200 dark:border-neutral-800 shadow-xl overflow-hidden backdrop-blur-sm transition-colors duration-200">
@@ -1326,14 +1602,58 @@
 
   </main>
 
+  <!-- Espacio publicitario 4 · junto al footer, altura reservada para evitar CLS -->
+  <aside class="ad-slot max-w-7xl mx-auto px-4 sm:px-6" aria-label="Espacio publicitario">
+    <div class="ad-slot__frame">
+      <span>Publicidad</span>
+      <span>Espacio reservado 970 × 250 · Google AdSense</span>
+      <!-- AdSense: pega aquí el bloque <ins class="adsbygoogle" ...> cuando la cuenta esté aprobada. -->
+    </div>
+  </aside>
+
   <!-- PIE DE PÁGINA -->
   <footer class="border-t border-neutral-200 dark:border-neutral-800 bg-white/60 dark:bg-neutral-900/60 mt-12 py-8 transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center text-xs text-neutral-500 dark:text-neutral-400 space-y-2">
       <p>IronForge Barbell &copy; 2026. Herramienta de fuerza y rendimiento deportivo.</p>
       <p>Catálogo: 22 barras (Buffalo, Safety Bar, Swiss, Cambered, Axle, Trap...), 55 implementos y 183 ejercicios con coeficiente de fuerza relativa.</p>
       <p>Fórmulas: RTS RPE Scale (Mike Tuchscherer), RIR Scale, Epley, Brzycki, Lombardi, Mayhew, O'Conner, Wathan, Smolov Jr, Bilbo, Wendler 5/3/1, DOTS Oficial, IPF GL Points RAW & Wilks Clásico.</p>
+
+      <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-3 text-[11px] font-semibold" aria-label="Información legal y privacidad">
+        <a href="legal.html#privacidad" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Política de Privacidad</a>
+        <span class="text-neutral-300 dark:text-neutral-700" aria-hidden="true">·</span>
+        <a href="legal.html#cookies" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Cookies</a>
+        <span class="text-neutral-300 dark:text-neutral-700" aria-hidden="true">·</span>
+        <a href="legal.html#aviso" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Aviso Legal</a>
+        <span class="text-neutral-300 dark:text-neutral-700" aria-hidden="true">·</span>
+        <a href="legal.html#contacto" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contacto</a>
+        <span class="text-neutral-300 dark:text-neutral-700" aria-hidden="true">·</span>
+        <button type="button" onclick="resetCookieConsent()" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Preferencias de cookies</button>
+      </nav>
     </div>
   </footer>
+
+  <!-- Banner ligero de consentimiento de cookies (Fase 1) -->
+  <div id="cookieConsent" class="fixed inset-x-0 bottom-0 z-[70] hidden px-3 pb-3 sm:px-4 sm:pb-4" role="dialog" aria-label="Consentimiento de cookies" aria-live="polite">
+    <div class="mx-auto max-w-4xl rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md shadow-2xl p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed flex-1">
+          Usamos <strong>almacenamiento local</strong> para recordar tus cálculos y preferencias. Con tu permiso, también podemos usar <strong>cookies de terceros</strong> (Google AdSense) para mostrar publicidad. Puedes aceptar, rechazar o cambiar tu elección cuando quieras.
+          <a href="legal.html#privacidad" class="underline font-semibold text-blue-600 dark:text-blue-400">Más información</a>.
+        </p>
+        <div class="flex items-center justify-end gap-2 shrink-0">
+          <button type="button" onclick="setCookieConsent('essential')" class="px-3.5 py-2 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-neutral-700 dark:text-neutral-300 text-xs font-bold hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+            Solo esenciales
+          </button>
+          <button type="button" onclick="setCookieConsent('accepted')" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-sm transition-colors">
+            Aceptar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de toasts unificado (Fase 2) -->
+  <div id="toastContainer" class="fixed bottom-24 right-3 sm:right-5 z-[90] flex flex-col items-end gap-2 pointer-events-none" aria-live="polite" aria-atomic="false"></div>
 
   <!-- =========================================================
        3. CATÁLOGO DE DATOS + MOTOR DE LÓGICA Y JAVASCRIPT
@@ -1344,6 +1664,7 @@
     let currentPlateType = 'ipf';
     let currentProgMethod = 'smolov';
     let currentEffortMode = 'rpe';
+    let lastProgressionExport = null;
     let dotsGender = 'male';
     let currentLibraryTab = 'exercises';
     let currentLibraryCategory = 'all';
@@ -1352,6 +1673,857 @@
     const STORAGE_KEY = 'ironforge-barbell-state-v1';
     const PAYPAL_USERNAME = 'GustavoFigueroaOlmos';
     const MAX_LOAD_LIMIT_KG = 600; // Límite de carga estructural estándar de barra
+    const COOKIE_CONSENT_KEY = 'ironforge-cookie-consent-v1';
+    const SITE_URL = 'https://ironforgebarbell.com';
+
+    /* =========================================================
+       FASE 2 · DEEP-LINKS POR HASH
+       ========================================================= */
+    const SECTION_SLUGS = {
+      'section-bar': 'carga',
+      'section-effort': 'rpe',
+      'section-progression': 'progresiones',
+      'section-points': 'puntos',
+      'section-tier': 'tier',
+      'section-warmup': 'calentamiento',
+      'section-exercises': 'ejercicios',
+      'section-fed': 'federaciones',
+      'section-converter': 'conversor'
+    };
+    const SLUG_SECTIONS = Object.fromEntries(Object.entries(SECTION_SLUGS).map(([id, slug]) => [slug, id]));
+    const EXERCISE_SLUG_ALIASES = {
+      'sentadilla': 'squat',
+      'sentadilla-barra-baja': 'squat',
+      'sentadilla-trasera': 'squat',
+      'peso-muerto': 'deadlift',
+      'peso-muerto-convencional': 'deadlift',
+      'banca': 'bench',
+      'press-banca': 'bench',
+      'press-militar': 'ohp'
+    };
+
+    function findExerciseBySlug(value) {
+      const normalized = String(value || '').toLowerCase().trim();
+      if (!normalized) return null;
+      const target = EXERCISE_SLUG_ALIASES[normalized] || normalized;
+      return EXERCISES.find(e => e.id === target) || null;
+    }
+
+    function applyDeepLink() {
+      const raw = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
+      if (!raw) return;
+
+      const separator = raw.indexOf('=');
+      if (separator > -1) {
+        const key = raw.slice(0, separator).toLowerCase();
+        const value = raw.slice(separator + 1);
+
+        if (key === 'ejercicio' || key === 'exercise') {
+          const exercise = findExerciseBySlug(value);
+          if (exercise) { openLibraryModal('exercise', exercise.id); return; }
+        }
+        if (key === 'barra' || key === 'bar') {
+          const bar = GYM_BARS.find(b => b.id === value);
+          if (bar) { openLibraryModal('bar', bar.id); return; }
+        }
+        if (key === 'implemento' || key === 'equipo') {
+          const equipment = GYM_EQUIPMENT.find(e => e.id === value);
+          if (equipment) { openLibraryModal('equipment', equipment.id); return; }
+        }
+      }
+
+      const sectionId = SLUG_SECTIONS[raw] || (document.getElementById(raw) ? raw : null);
+      if (sectionId) {
+        setTimeout(() => scrollToSection(sectionId, { skipHash: true, instant: true }), 60);
+      }
+    }
+
+    /* =========================================================
+       FASE 2 · TOASTS Y COMPARTIR RESULTADOS
+       ========================================================= */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = `if-toast if-toast--${type}`;
+      toast.innerHTML = `<span aria-hidden="true">${type === 'error' ? '⚠️' : '✅'}</span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add('is-visible'));
+      setTimeout(() => {
+        toast.classList.remove('is-visible');
+        setTimeout(() => toast.remove(), 260);
+      }, 2800);
+    }
+
+    async function copyToClipboard(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (error) { /* se intenta el fallback */ }
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-1000px';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch (error) { copied = false; }
+      textarea.remove();
+      return copied;
+    }
+
+    async function shareContent({ title, text, url }) {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url });
+          return;
+        } catch (error) {
+          if (error && error.name === 'AbortError') return;
+        }
+      }
+      const copied = await copyToClipboard(`${text}\n${url}`);
+      showToast(copied ? 'Resumen copiado al portapapeles' : 'No se pudo copiar el resumen', copied ? 'success' : 'error');
+    }
+
+    function buildPointsShareText() {
+      const bw = (parseFloat(document.getElementById('dotsBwInput').value) || 0).toFixed(1).replace('.0', '');
+      const total = document.getElementById('dotsTotalDisplay').innerText.trim();
+      const dots = document.getElementById('dotsScoreDisplay').innerText.trim();
+      const ipf = document.getElementById('ipfGlScoreDisplay').innerText.trim();
+      const wilks = document.getElementById('wilksScoreDisplay').innerText.trim();
+      const level = document.getElementById('dotsCategoryBadge').innerText.trim();
+      return [
+        '🏆 IronForge Barbell — Puntos oficiales',
+        `Peso corporal: ${bw} ${currentUnit}`,
+        `Total: ${total} ${currentUnit} (SQ + BP + DL)`,
+        `DOTS: ${dots} · IPF GL: ${ipf} · Wilks: ${wilks}`,
+        `Nivel relativo: ${level}`
+      ].join('\n');
+    }
+
+    async function sharePointsResult() {
+      const total = parseFloat(document.getElementById('dotsTotalDisplay').innerText) || 0;
+      if (total <= 0) {
+        showToast('Introduce sentadilla, banca y peso muerto primero', 'error');
+        return;
+      }
+      await shareContent({
+        title: 'Mis puntos de powerlifting — IronForge Barbell',
+        text: buildPointsShareText(),
+        url: `${SITE_URL}/#puntos`
+      });
+    }
+
+    function buildTierShareText() {
+      const exerciseSelect = document.getElementById('evalExercise');
+      const exerciseName = exerciseSelect.selectedOptions[0] ? exerciseSelect.selectedOptions[0].textContent : 'Ejercicio';
+      const bw = (parseFloat(document.getElementById('evalBodyweight').value) || 0).toFixed(1).replace('.0', '');
+      const weight = (parseFloat(document.getElementById('evalWeight').value) || 0).toFixed(1).replace('.0', '');
+      const reps = parseInt(document.getElementById('evalReps').value) || 0;
+      const e1rm = document.getElementById('eval1RM').innerText.trim();
+      const tier = document.getElementById('godBadge').innerText.trim();
+      const ratio = document.getElementById('godRatio').innerText.trim();
+      return [
+        '⚔️ IronForge Barbell — Tier de Poder',
+        `Ejercicio: ${exerciseName}`,
+        `Peso corporal: ${bw} ${currentUnit}`,
+        `Serie: ${weight} ${currentUnit} × ${reps} reps`,
+        `1RM estimado (Epley): ${e1rm} ${currentUnit}`,
+        `Poder relativo: ${ratio}`,
+        `Rango desbloqueado: ${tier}`
+      ].join('\n');
+    }
+
+    async function shareTierResult() {
+      const tier = document.getElementById('godBadge').innerText.trim();
+      if (tier === 'SIN CLASIFICAR') {
+        showToast('Completa peso corporal, carga y repeticiones', 'error');
+        return;
+      }
+      await shareContent({
+        title: 'Mi Tier de Poder — IronForge Barbell',
+        text: buildTierShareText(),
+        url: `${SITE_URL}/#tier`
+      });
+    }
+
+    function getProgressionMethodLabel() {
+      if (currentProgMethod === 'smolov') {
+        return `Smolov Jr · Semana ${document.getElementById('smolovWeekSelect').value}`;
+      }
+      if (currentProgMethod === 'bilbo') {
+        const select = document.getElementById('bilboIntensitySelect');
+        return `Método Bilbo · ${select.selectedOptions[0] ? select.selectedOptions[0].textContent : ''}`;
+      }
+      return `Wendler 5/3/1 · Semana ${document.getElementById('wendlerWeekSelect').value}`;
+    }
+
+    function buildProgressionShareText() {
+      const base = (parseFloat(document.getElementById('progBase1rmInput').value) || 0).toFixed(1).replace('.0', '');
+      const cards = [...document.querySelectorAll('#progressionCardsGrid > div')].map(card => {
+        const title = card.querySelector('.tracking-wide');
+        const weight = card.querySelector('.text-3xl');
+        const reps = card.querySelector('.mt-1.font-mono-num');
+        return `• ${title ? title.textContent.trim() : 'Sesión'}: ${weight ? weight.textContent.trim() : '0'} ${currentUnit} · ${reps ? reps.textContent.trim() : ''}`;
+      }).filter(line => !line.includes('undefined'));
+      return [
+        `📈 IronForge Barbell — ${getProgressionMethodLabel()}`,
+        `1RM base: ${base} ${currentUnit}`,
+        ...cards
+      ].join('\n');
+    }
+
+    async function shareProgression() {
+      const base = parseFloat(document.getElementById('progBase1rmInput').value) || 0;
+      if (base <= 0) {
+        showToast('Introduce un 1RM base mayor a 0', 'error');
+        return;
+      }
+      await shareContent({
+        title: 'Mi rutina de progresión — IronForge Barbell',
+        text: buildProgressionShareText(),
+        url: `${SITE_URL}/#progresiones`
+      });
+    }
+
+    /* =========================================================
+       FASE 2 · COPIAR RESÚMENES (WhatsApp / Notas)
+       ========================================================= */
+    async function copySummaryText(text, label, errorMessage) {
+      if (!text) {
+        showToast(errorMessage || 'Completa los datos primero', 'error');
+        return;
+      }
+      const copied = await copyToClipboard(text);
+      showToast(copied ? `${label} copiado` : 'No se pudo copiar al portapapeles', copied ? 'success' : 'error');
+    }
+
+    function copyPointsSummary() {
+      const total = parseFloat(document.getElementById('dotsTotalDisplay').innerText) || 0;
+      if (total <= 0) {
+        showToast('Introduce sentadilla, banca y peso muerto primero', 'error');
+        return;
+      }
+      copySummaryText(buildPointsShareText(), 'Resumen de puntos', 'No hay puntos que copiar');
+    }
+
+    function copyTierSummary() {
+      const tier = document.getElementById('godBadge').innerText.trim();
+      if (tier === 'SIN CLASIFICAR') {
+        showToast('Completa peso corporal, carga y repeticiones', 'error');
+        return;
+      }
+      copySummaryText(buildTierShareText(), 'Resumen del Tier', 'No hay Tier que copiar');
+    }
+
+    function copyProgressionSummary() {
+      const base = parseFloat(document.getElementById('progBase1rmInput').value) || 0;
+      if (base <= 0) {
+        showToast('Introduce un 1RM base mayor a 0', 'error');
+        return;
+      }
+      copySummaryText(buildProgressionShareText(), 'Resumen de progresión', 'No hay rutina que copiar');
+    }
+
+    /* =========================================================
+       FASE A · EXPORTAR IMÁGENES (PNG / STICKER / STORY)
+       Genera stickers transparentes y tarjetas verticales usando
+       canvas nativo, sin librerías externas.
+       ========================================================= */
+    const EXPORT_SANS = "'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif";
+    const EXPORT_MONO = "'JetBrains Mono', 'Consolas', monospace";
+    const EXPORT_EMOJI = "'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif";
+    const PLATE_EXPORT_CSS = [
+      '.plate-red{fill:#dc2626;stroke:#991b1b}',
+      '.plate-blue{fill:#2563eb;stroke:#1d4ed8}',
+      '.plate-yellow{fill:#eab308;stroke:#a16207}',
+      '.plate-green{fill:#16a34a;stroke:#15803d}',
+      '.plate-white{fill:#f8fafc;stroke:#cbd5e1}',
+      '.plate-black{fill:#1e293b;stroke:#0f172a}',
+      '.plate-chrome{fill:#94a3b8;stroke:#475569}',
+      '.plate-comm{fill:#262626;stroke:#171717}',
+      '.plate-comm-light{fill:#404040;stroke:#262626}',
+      '.plate-custom-purple{fill:#7c3aed;stroke:#5b21b6}',
+      '.plate-custom-teal{fill:#0d9488;stroke:#115e59}',
+      '.plate-custom-orange{fill:#ea580c;stroke:#9a3412}',
+      '.plate-custom-slate{fill:#334155;stroke:#1e293b}'
+    ].join('');
+
+    function roundRectPath(ctx, x, y, width, height, radius) {
+      const r = Math.max(0, Math.min(radius, width / 2, height / 2));
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + width, y, x + width, y + height, r);
+      ctx.arcTo(x + width, y + height, x, y + height, r);
+      ctx.arcTo(x, y + height, x, y, r);
+      ctx.arcTo(x, y, x + width, y, r);
+      ctx.closePath();
+    }
+
+    function fitCanvasFontSize(ctx, text, maxWidth, startSize, weight, family, minSize) {
+      let size = startSize;
+      const floor = minSize || 12;
+      while (size > floor) {
+        ctx.font = `${weight} ${size}px ${family}`;
+        if (ctx.measureText(text).width <= maxWidth) break;
+        size -= 2;
+      }
+      return size;
+    }
+
+    function drawCanvasText(ctx, text, x, y, options) {
+      const opts = options || {};
+      const weight = opts.weight || 700;
+      const family = opts.family || EXPORT_SANS;
+      const color = opts.color || '#ffffff';
+      const align = opts.align || 'center';
+      const baseline = opts.baseline || 'middle';
+      const size = opts.maxWidth
+        ? fitCanvasFontSize(ctx, text, opts.maxWidth, opts.size || 32, weight, family, opts.minSize || 12)
+        : (opts.size || 32);
+      ctx.font = `${weight} ${size}px ${family}`;
+      ctx.fillStyle = color;
+      ctx.textAlign = align;
+      ctx.textBaseline = baseline;
+      ctx.fillText(text, x, y);
+      return size;
+    }
+
+    function canvasToBlob(canvas) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+          if (blob) resolve(blob);
+          else reject(new Error('No se pudo generar la imagen'));
+        }, 'image/png');
+      });
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function fileSafeSlug(text) {
+      return String(text || '')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase().replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '').slice(0, 40) || 'tier';
+    }
+
+    function formatExportNumber(value, decimals) {
+      const fixed = Number(value || 0).toFixed(decimals == null ? 1 : decimals);
+      return String(parseFloat(fixed));
+    }
+
+    /* ---------- Barra cargada → PNG ---------- */
+    function svgToRasterImage(svg) {
+      return new Promise((resolve, reject) => {
+        const box = (svg.getAttribute('viewBox') || '0 0 900 240').trim().split(/\s+/).map(Number);
+        const vbX = Number.isFinite(box[0]) ? box[0] : 0;
+        const vbY = Number.isFinite(box[1]) ? box[1] : 0;
+        const vbW = Number.isFinite(box[2]) && box[2] > 0 ? box[2] : 900;
+        const vbH = Number.isFinite(box[3]) && box[3] > 0 ? box[3] : 240;
+
+        const clone = svg.cloneNode(true);
+        clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        clone.setAttribute('width', String(vbW));
+        clone.setAttribute('height', String(vbH));
+        clone.removeAttribute('class');
+        clone.removeAttribute('style');
+
+        const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+        style.textContent = PLATE_EXPORT_CSS;
+        clone.insertBefore(style, clone.firstChild);
+
+        const source = new XMLSerializer().serializeToString(clone);
+        const img = new Image();
+        img.onload = () => resolve({ img, vbX, vbY, vbW, vbH });
+        img.onerror = () => reject(new Error('No se pudo rasterizar la barra'));
+        img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`;
+      });
+    }
+
+    function barbellPngFilename() {
+      const unit = String((lastRenderedLoad && lastRenderedLoad.unit) || currentUnit).toLowerCase();
+      const total = formatExportNumber(lastRenderedLoad ? lastRenderedLoad.total : 0, 1);
+      return `ironforge-barra-${total}${unit}.png`.replace(/\s+/g, '');
+    }
+
+    async function buildBarbellPngBlob(scale) {
+      if (!lastRenderedLoad || !(lastRenderedLoad.total > 0)) {
+        throw new Error('Introduce una carga mayor a 0 para exportar la barra');
+      }
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (error) { /* fuente opcional */ }
+      }
+
+      const svg = document.getElementById('barbellSvg');
+      if (!svg) throw new Error('No se encontró el visualizador de la barra');
+
+      const raster = await svgToRasterImage(svg);
+      const labelCheckbox = document.getElementById('barbellPngLabel');
+      const includeLabel = !labelCheckbox || labelCheckbox.checked;
+      const factor = scale || 2;
+      const padding = 28;
+      const labelHeight = includeLabel ? 128 : 0;
+      const cssWidth = raster.vbW + padding * 2;
+      const cssHeight = raster.vbH + padding * 2 + labelHeight;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(cssWidth * factor);
+      canvas.height = Math.round(cssHeight * factor);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(factor, factor);
+      ctx.drawImage(raster.img, padding, padding, raster.vbW, raster.vbH);
+
+      if (includeLabel) {
+        const total = formatExportNumber(lastRenderedLoad.total, 1);
+        const perSide = formatExportNumber(lastRenderedLoad.perSide, 2);
+        const unit = String(lastRenderedLoad.unit || currentUnit).toUpperCase();
+        const centerX = cssWidth / 2;
+        const bandY = padding + raster.vbH + 12;
+
+        roundRectPath(ctx, centerX - 230, bandY, 460, 48, 24);
+        ctx.fillStyle = '#0f172a';
+        ctx.fill();
+
+        drawCanvasText(ctx, `TOTAL ${total} ${unit}`, centerX, bandY + 25, {
+          size: 22, weight: 800, family: EXPORT_MONO, color: '#f8fafc'
+        });
+        drawCanvasText(ctx, `${perSide} ${unit.toLowerCase()} por lado · ironforgebarbell.com`, centerX, bandY + 82, {
+          size: 14, weight: 600, color: '#64748b'
+        });
+      }
+
+      return canvasToBlob(canvas);
+    }
+
+    function preferredPngScale() {
+      return Math.min(3, Math.max(2, Math.ceil(window.devicePixelRatio || 1)));
+    }
+
+    async function exportBarbellPng() {
+      try {
+        const blob = await buildBarbellPngBlob(preferredPngScale());
+        downloadBlob(blob, barbellPngFilename());
+        showToast('PNG de la barra descargado');
+      } catch (error) {
+        showToast(error.message || 'No se pudo exportar la barra', 'error');
+      }
+    }
+
+    async function shareBarbellPng() {
+      try {
+        const blob = await buildBarbellPngBlob(preferredPngScale());
+        const filename = barbellPngFilename();
+        if (typeof File === 'undefined') {
+          downloadBlob(blob, filename);
+          showToast('Tu navegador no permite compartir archivos: PNG descargado');
+          return;
+        }
+        const file = new File([blob], filename, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'Mi barra cargada — IronForge Barbell',
+              text: 'Carga calculada con IronForge Barbell'
+            });
+          } catch (error) {
+            if (error && error.name === 'AbortError') return;
+            downloadBlob(blob, filename);
+            showToast('No se pudo abrir el menú de compartir: PNG descargado');
+          }
+          return;
+        }
+        downloadBlob(blob, filename);
+        showToast('Tu navegador no permite compartir archivos: PNG descargado');
+      } catch (error) {
+        showToast(error.message || 'No se pudo compartir la barra', 'error');
+      }
+    }
+
+    /* ---------- Tier de Poder → Sticker / Story ---------- */
+    function tierExportAccent(tierName) {
+      if (!tierName) return '#b45309';
+      if (tierName.indexOf('DIOS') !== -1) return '#f59e0b';
+      if (tierName.indexOf('S+') !== -1) return '#ef4444';
+      if (/Tier\s*S\b/.test(tierName)) return '#0ea5e9';
+      if (/Tier\s*A\b/.test(tierName)) return '#eab308';
+      if (/Tier\s*B\b/.test(tierName)) return '#94a3b8';
+      return '#b45309';
+    }
+
+    function getTierExportData() {
+      const badge = document.getElementById('godBadge');
+      const tierName = badge ? badge.innerText.trim() : '';
+      if (!tierName || tierName === 'SIN CLASIFICAR') return null;
+
+      const exerciseSelect = document.getElementById('evalExercise');
+      const exerciseName = exerciseSelect && exerciseSelect.selectedOptions[0]
+        ? exerciseSelect.selectedOptions[0].textContent.trim()
+        : 'Ejercicio';
+      const weight = parseFloat(document.getElementById('evalWeight').value) || 0;
+      const reps = parseInt(document.getElementById('evalReps').value, 10) || 0;
+      const bodyweight = parseFloat(document.getElementById('evalBodyweight').value) || 0;
+      const e1rm = parseFloat(document.getElementById('eval1RM').innerText) || 0;
+      if (weight <= 0 || reps <= 0 || bodyweight <= 0) return null;
+
+      const tier = TIERS_PODER.find(t => t.tierName === tierName) || TIERS_PODER[TIERS_PODER.length - 1];
+      return {
+        tierName,
+        tier,
+        exerciseName,
+        weight,
+        reps,
+        bodyweight,
+        e1rm,
+        ratio: e1rm / bodyweight,
+        unit: currentUnit.toUpperCase(),
+        accent: tierExportAccent(tierName)
+      };
+    }
+
+    function tierExportFilename(mode, data) {
+      const slug = fileSafeSlug(data.exerciseName);
+      return mode === 'story'
+        ? `ironforge-tier-story-${slug}.png`
+        : `ironforge-tier-${slug}.png`;
+    }
+
+    async function buildTierStickerBlob() {
+      const data = getTierExportData();
+      if (!data) throw new Error('Completa peso corporal, carga y repeticiones');
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (error) { /* fuente opcional */ }
+      }
+
+      const size = 1080;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const accent = data.accent;
+      const cardX = 80, cardY = 80, cardW = 920, cardH = 920, cardR = 96;
+
+      // Sombra/aura del tier (deja transparente el exterior de la tarjeta).
+      ctx.save();
+      ctx.shadowColor = accent + '66';
+      ctx.shadowBlur = 70;
+      roundRectPath(ctx, cardX, cardY, cardW, cardH, cardR);
+      const gradient = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + cardH);
+      gradient.addColorStop(0, '#181922');
+      gradient.addColorStop(1, '#09090c');
+      ctx.fillStyle = gradient;
+      ctx.fill();
+      ctx.restore();
+
+      roundRectPath(ctx, cardX, cardY, cardW, cardH, cardR);
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = accent;
+      ctx.stroke();
+
+      ctx.save();
+      roundRectPath(ctx, cardX + 24, cardY + 24, cardW - 48, 9, 4.5);
+      ctx.fillStyle = accent;
+      ctx.fill();
+      ctx.restore();
+
+      drawCanvasText(ctx, data.tier.icon, size / 2, 255, {
+        size: 150, family: EXPORT_EMOJI
+      });
+      drawCanvasText(ctx, data.tierName.toUpperCase(), size / 2, 410, {
+        size: 84, weight: 900, color: '#ffffff', maxWidth: 780, minSize: 48
+      });
+      drawCanvasText(ctx, data.tier.title, size / 2, 490, {
+        size: 34, weight: 700, color: '#a1a1aa', maxWidth: 790, minSize: 22
+      });
+
+      ctx.beginPath();
+      ctx.moveTo(270, 548);
+      ctx.lineTo(810, 548);
+      ctx.strokeStyle = '#2a2b35';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      drawCanvasText(ctx, 'EJERCICIO', size / 2, 598, {
+        size: 20, weight: 800, color: '#71717a'
+      });
+      drawCanvasText(ctx, data.exerciseName, size / 2, 650, {
+        size: 46, weight: 800, color: '#e4e4e7', maxWidth: 800, minSize: 26
+      });
+      drawCanvasText(ctx, `${formatExportNumber(data.weight, 1)} ${data.unit} × ${data.reps}`, size / 2, 782, {
+        size: 104, weight: 900, family: EXPORT_MONO, color: '#ffffff', maxWidth: 820, minSize: 64
+      });
+
+      drawCanvasText(ctx, '1RM ESTIMADO', 320, 860, {
+        size: 19, weight: 800, color: '#71717a'
+      });
+      drawCanvasText(ctx, `${formatExportNumber(data.e1rm, 1)} ${data.unit}`, 320, 905, {
+        size: 44, weight: 900, family: EXPORT_MONO, color: '#ffffff'
+      });
+      drawCanvasText(ctx, 'RATIO PESO CORPORAL', 760, 860, {
+        size: 19, weight: 800, color: '#71717a'
+      });
+      drawCanvasText(ctx, `${data.ratio.toFixed(2)}×`, 760, 905, {
+        size: 44, weight: 900, family: EXPORT_MONO, color: accent
+      });
+
+      drawCanvasText(ctx, 'ironforgebarbell.com', size / 2, 963, {
+        size: 19, weight: 700, color: '#52525b'
+      });
+
+      return canvasToBlob(canvas);
+    }
+
+    async function buildTierStoryBlob() {
+      const data = getTierExportData();
+      if (!data) throw new Error('Completa peso corporal, carga y repeticiones');
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (error) { /* fuente opcional */ }
+      }
+
+      const width = 1080;
+      const height = 1920;
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      const accent = data.accent;
+
+      ctx.fillStyle = '#08080b';
+      ctx.fillRect(0, 0, width, height);
+
+      const glow = ctx.createRadialGradient(width / 2, 320, 40, width / 2, 320, 880);
+      glow.addColorStop(0, accent + '42');
+      glow.addColorStop(0.55, accent + '12');
+      glow.addColorStop(1, 'rgba(8,8,11,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, width, 1200);
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+      ctx.lineWidth = 2;
+      for (let x = -height; x < width + height; x += 90) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x + height, height);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      drawCanvasText(ctx, 'IRONFORGE BARBELL', width / 2, 112, {
+        size: 24, weight: 900, color: '#8b8b95'
+      });
+      roundRectPath(ctx, width / 2 - 58, 142, 116, 6, 3);
+      ctx.fillStyle = accent;
+      ctx.fill();
+
+      drawCanvasText(ctx, data.tier.icon, width / 2, 390, {
+        size: 185, family: EXPORT_EMOJI
+      });
+      drawCanvasText(ctx, data.tierName.toUpperCase(), width / 2, 590, {
+        size: 110, weight: 900, color: '#ffffff', maxWidth: 920, minSize: 58
+      });
+      drawCanvasText(ctx, data.tier.title, width / 2, 690, {
+        size: 38, weight: 700, color: '#a1a1aa', maxWidth: 900, minSize: 24
+      });
+
+      ctx.beginPath();
+      ctx.moveTo(110, 770);
+      ctx.lineTo(970, 770);
+      ctx.strokeStyle = '#27272f';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      drawCanvasText(ctx, 'EJERCICIO EVALUADO', width / 2, 840, {
+        size: 22, weight: 800, color: '#71717a'
+      });
+      drawCanvasText(ctx, data.exerciseName, width / 2, 902, {
+        size: 52, weight: 800, color: '#e4e4e7', maxWidth: 900, minSize: 30
+      });
+      drawCanvasText(ctx, `${formatExportNumber(data.weight, 1)} ${data.unit} × ${data.reps}`, width / 2, 1085, {
+        size: 150, weight: 900, family: EXPORT_MONO, color: '#ffffff', maxWidth: 940, minSize: 84
+      });
+
+      const cards = [
+        { x: 80, label: '1RM ESTIMADO', value: `${formatExportNumber(data.e1rm, 1)} ${data.unit}`, color: '#ffffff' },
+        { x: 560, label: `RATIO · PC ${formatExportNumber(data.bodyweight, 1)} ${data.unit}`, value: `${data.ratio.toFixed(2)}×`, color: accent }
+      ];
+      cards.forEach(card => {
+        roundRectPath(ctx, card.x, 1190, 440, 200, 28);
+        ctx.fillStyle = 'rgba(255,255,255,0.045)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        drawCanvasText(ctx, card.label, card.x + 220, 1254, {
+          size: 20, weight: 800, color: '#8b8b95', maxWidth: 380, minSize: 13
+        });
+        drawCanvasText(ctx, card.value, card.x + 220, 1328, {
+          size: 56, weight: 900, family: EXPORT_MONO, color: card.color, maxWidth: 380, minSize: 28
+        });
+      });
+
+      drawCanvasText(ctx, 'PROGRESO DE RANGO', 80, 1478, {
+        size: 21, weight: 800, color: '#8b8b95', align: 'left'
+      });
+      drawCanvasText(ctx, `${data.tier.progress}%`, 1000, 1478, {
+        size: 21, weight: 800, family: EXPORT_MONO, color: accent, align: 'right'
+      });
+      roundRectPath(ctx, 80, 1510, 920, 16, 8);
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fill();
+      roundRectPath(ctx, 80, 1510, Math.max(16, 920 * (data.tier.progress / 100)), 16, 8);
+      ctx.fillStyle = accent;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(80, 1740);
+      ctx.lineTo(1000, 1740);
+      ctx.strokeStyle = '#27272f';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      drawCanvasText(ctx, 'ironforgebarbell.com', width / 2, 1802, {
+        size: 34, weight: 800, color: '#d4d4d8'
+      });
+      drawCanvasText(ctx, 'Calculado con IronForge Barbell · Fuerza relativa y estándares IPF', width / 2, 1852, {
+        size: 21, weight: 600, color: '#71717a', maxWidth: 880, minSize: 14
+      });
+
+      return canvasToBlob(canvas);
+    }
+
+    async function exportTierImage(mode) {
+      const data = getTierExportData();
+      if (!data) {
+        showToast('Completa peso corporal, carga y repeticiones', 'error');
+        return;
+      }
+      try {
+        const blob = mode === 'story' ? await buildTierStoryBlob() : await buildTierStickerBlob();
+        downloadBlob(blob, tierExportFilename(mode, data));
+        showToast(mode === 'story' ? 'Tarjeta 1080×1920 descargada' : 'Sticker PNG descargado');
+      } catch (error) {
+        showToast(error.message || 'No se pudo generar la imagen', 'error');
+      }
+    }
+
+    /* =========================================================
+       FASE 3 · EXPORTAR RUTINA (.txt / .csv)
+       ========================================================= */
+    function downloadTextFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function progressionFileStem() {
+      const date = new Date().toISOString().slice(0, 10);
+      const method = currentProgMethod === 'smolov' ? 'smolov-jr' : currentProgMethod === 'bilbo' ? 'metodo-bilbo' : 'wendler-531';
+      return `ironforge-${method}-${date}`;
+    }
+
+    function ensureProgressionExport() {
+      if (!lastProgressionExport || !lastProgressionExport.cards.length) {
+        calculateProgression();
+      }
+      if (!lastProgressionExport || !lastProgressionExport.cards.length) {
+        showToast('Introduce un 1RM base mayor a 0 para exportar.', 'error');
+        return null;
+      }
+      return lastProgressionExport;
+    }
+
+    function exportProgressionTxt() {
+      const data = ensureProgressionExport();
+      if (!data) return;
+      const unit = data.unit.toUpperCase();
+      const lines = [
+        'IRONFORGE BARBELL — PLAN DE PROGRESIÓN',
+        '=====================================',
+        `Método: ${data.methodLabel}`,
+        `1RM base: ${data.base1rm.toFixed(1).replace('.0', '')} ${unit}`,
+        `Generado: ${new Date().toLocaleDateString('es-ES')}`,
+        '',
+        ...data.cards.map(card => [
+          `${card.title} (${card.badge})`,
+          `  Carga: ${card.weight} ${unit} · ${card.reps}`,
+          `  Nota: ${card.note}`,
+          ''
+        ].join('\n')),
+        'Consejo: registra RPE/RIR real de cada sesión y ajusta la semana siguiente.',
+        'Generado con IronForge Barbell · ironforgebarbell.com'
+      ];
+      downloadTextFile(`${progressionFileStem()}.txt`, lines.join('\n'), 'text/plain;charset=utf-8');
+      showToast('Rutina exportada en .txt');
+    }
+
+    function exportProgressionCsv() {
+      const data = ensureProgressionExport();
+      if (!data) return;
+      const esc = value => `"${String(value).replace(/"/g, '""')}"`;
+      const unit = data.unit.toUpperCase();
+      const rows = [
+        ['Sesión', 'Porcentaje / Badge', 'Series x Reps', `Peso (${unit})`, 'Nota'],
+        ...data.cards.map(card => [card.title, card.badge, card.reps, card.weight, card.note])
+      ];
+      const csv = rows.map(row => row.map(esc).join(',')).join('\r\n');
+      downloadTextFile(`${progressionFileStem()}.csv`, '\uFEFF' + csv, 'text/csv;charset=utf-8');
+      showToast('Rutina exportada en .csv');
+    }
+
+    /* =========================================================
+       FASE 1 · CONSENTIMIENTO DE COOKIES
+       ========================================================= */
+    function getCookieConsent() {
+      try { return localStorage.getItem(COOKIE_CONSENT_KEY); } catch (e) { return null; }
+    }
+
+    function initCookieConsent() {
+      const saved = getCookieConsent();
+      const banner = document.getElementById('cookieConsent');
+      if (!banner) return;
+      if (saved) {
+        banner.classList.add('hidden');
+        document.documentElement.setAttribute('data-cookie-consent', saved);
+      } else {
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function setCookieConsent(choice) {
+      try { localStorage.setItem(COOKIE_CONSENT_KEY, choice); } catch (e) { /* almacenamiento no disponible */ }
+      document.documentElement.setAttribute('data-cookie-consent', choice);
+      const banner = document.getElementById('cookieConsent');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function resetCookieConsent() {
+      try { localStorage.removeItem(COOKIE_CONSENT_KEY); } catch (e) { /* almacenamiento no disponible */ }
+      document.documentElement.removeAttribute('data-cookie-consent');
+      const banner = document.getElementById('cookieConsent');
+      if (banner) banner.classList.remove('hidden');
+    }
 
     function setDonationAmount(amount) {
       const btn = document.getElementById('paypalMainBtn');
@@ -1612,16 +2784,29 @@
       el.innerHTML = `${bar.length} · ⌀ ${bar.diameter} · manga ${bar.sleeve} · <span class="text-blue-600 dark:text-blue-400">${bar.use}</span>`;
     }
 
-    function scrollToSection(id) {
+    function scrollToSection(id, options = {}) {
       const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!el) return;
+      if (!options.skipHash && SECTION_SLUGS[id]) {
+        try { history.replaceState(null, '', `#${SECTION_SLUGS[id]}`); }
+        catch (error) { location.hash = SECTION_SLUGS[id]; }
+      }
+      el.scrollIntoView({ behavior: options.instant ? 'auto' : 'smooth', block: 'start' });
     }
+
+    window.addEventListener('hashchange', applyDeepLink);
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !document.getElementById('libraryModal').classList.contains('hidden')) {
         closeLibraryModal();
       }
     });
+
+    function registerServiceWorker() {
+      if (!('serviceWorker' in navigator)) return;
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+      navigator.serviceWorker.register('./sw.js').catch(() => { /* PWA opcional */ });
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       const savedTheme = localStorage.getItem('theme');
@@ -1633,6 +2818,8 @@
         document.getElementById('themeIcon').setAttribute('data-lucide', 'sun');
       }
 
+      initCookieConsent();
+      registerServiceWorker();
       populateEvalExercises();
       populateEquipFilter();
       loadState();
@@ -1654,6 +2841,7 @@
       calculateWarmup();
       calculateOneRmFormulas();
       renderLibrary();
+      applyDeepLink();
       lucide.createIcons();
     });
 
@@ -1786,8 +2974,10 @@
 
     function getSelectedCollarWeight() {
       const collarSelect = document.getElementById('collarSelect');
-      const option = collarSelect.options[collarSelect.selectedIndex];
-      return currentUnit === 'kg' ? parseFloat(option.value) : parseFloat(option.dataset.lb || 0);
+      const option = collarSelect ? collarSelect.options[collarSelect.selectedIndex] : null;
+      if (!option) return 0;
+      const value = currentUnit === 'kg' ? parseFloat(option.value) : parseFloat(option.dataset.lb || 0);
+      return isNaN(value) ? 0 : value;
     }
 
     function onBarChange() {
@@ -1956,27 +3146,149 @@
       saveState();
     }
 
-    function calculateLoad() {
-      const targetWeight = parseFloat(document.getElementById('targetWeightInput').value) || 0;
+    /* =========================================================
+       FASE 3 · SOLVER EXACTO DE DISCOS
+       Programación dinámica: minimiza el error al objetivo y, en
+       caso de empate, usa la menor cantidad de discos por lado.
+       ========================================================= */
+    const plateSolutionCache = new Map();
+    let lastRenderedLoad = null;
+    let committedLoad = null;
+
+    function solvePlateLoad(targetWeight) {
       const barWeight = getSelectedBarWeight();
       const collarWeight = getSelectedCollarWeight();
+      const base = barWeight + collarWeight;
+      const target = Math.max(0, Number(targetWeight) || 0);
 
-      const baseWeight = barWeight + collarWeight;
-      let remainingWeight = Math.max(0, targetWeight - baseWeight);
-      let weightPerSide = remainingWeight / 2;
+      if (target <= 0) {
+        return { actual: 0, plates: [], base, perSide: 0, error: 0, target };
+      }
 
-      const specs = getActivePlateSpecs().filter(p => p.enabled);
-      const platesPerSide = [];
+      const perSideTarget = Math.max(0, (target - base) / 2);
+      if (perSideTarget <= 0) {
+        return { actual: base, plates: [], base, perSide: 0, error: Math.abs(base - target), target };
+      }
 
-      for (let plate of specs) {
-        while (weightPerSide >= plate.weight - 0.001) {
-          platesPerSide.push(plate);
-          weightPerSide -= plate.weight;
+      const scale = 100; // resolución de 0,01 kg/lb
+      const targetUnits = Math.round(perSideTarget * scale);
+      const specs = getActivePlateSpecs().filter(p => p.enabled && p.weight > 0);
+      if (!specs.length) {
+        return { actual: base, plates: [], base, perSide: 0, error: Math.abs(base - target), target };
+      }
+
+      // Guarda de seguridad: cargas absurdamente altas usan el reparto voraz.
+      if (targetUnits > 120000) {
+        const greedy = [];
+        let remaining = perSideTarget;
+        specs.forEach(p => {
+          while (remaining >= p.weight - 0.001) {
+            greedy.push(p);
+            remaining -= p.weight;
+          }
+        });
+        const perSide = greedy.reduce((sum, p) => sum + p.weight, 0);
+        const actual = base + perSide * 2;
+        return { actual, plates: greedy, base, perSide, error: Math.abs(actual - target), target };
+      }
+
+      const byWeight = new Map();
+      specs.forEach(p => {
+        const weightUnits = Math.round(p.weight * scale);
+        if (weightUnits <= 0) return;
+        const entry = byWeight.get(weightUnits);
+        if (entry) entry.count++;
+        else byWeight.set(weightUnits, { weightUnits, count: 1, spec: p });
+      });
+
+      const entries = [...byWeight.values()].sort((a, b) => b.weightUnits - a.weightUnits);
+      const signature = entries.map(e => `${e.weightUnits}x${e.count}:${e.spec.color}`).join('-');
+      const cacheKey = `${currentUnit}|${currentPlateType}|${base}|${targetUnits}|${signature}`;
+      const cached = plateSolutionCache.get(cacheKey);
+      if (cached) return cached;
+
+      // Binario: convierte "N discos de X" en bloques 1, 2, 4...
+      const chunks = [];
+      entries.forEach((entry, entryIndex) => {
+        let remaining = entry.count;
+        let block = 1;
+        while (remaining > 0) {
+          const take = Math.min(block, remaining);
+          chunks.push({ weightUnits: entry.weightUnits * take, take, entryIndex });
+          remaining -= take;
+          block *= 2;
+        }
+      });
+
+      const maxPlateUnits = entries[0].weightUnits;
+      const maxSum = targetUnits + maxPlateUnits;
+      const stride = maxSum + 1;
+      const INF = 0x3fffffff;
+      const dist = new Int32Array(stride);
+      dist.fill(INF);
+      dist[0] = 0;
+      const used = new Uint8Array(stride * chunks.length);
+
+      for (let ci = 0; ci < chunks.length; ci++) {
+        const chunk = chunks[ci];
+        const offset = ci * stride;
+        for (let s = maxSum; s >= chunk.weightUnits; s--) {
+          const previous = dist[s - chunk.weightUnits];
+          if (previous === INF) continue;
+          const candidate = previous + chunk.take;
+          if (candidate < dist[s]) {
+            dist[s] = candidate;
+            used[offset + s] = 1;
+          }
         }
       }
 
-      const effectiveSideWeight = platesPerSide.reduce((acc, p) => acc + p.weight, 0);
-      const actualTotal = targetWeight === 0 ? 0 : baseWeight + (effectiveSideWeight * 2);
+      let bestSum = -1;
+      let bestError = Infinity;
+      let bestCount = Infinity;
+      for (let s = 0; s <= maxSum; s++) {
+        if (dist[s] === INF) continue;
+        const error = Math.abs(s - targetUnits);
+        if (error < bestError ||
+            (error === bestError && (bestSum === -1 || s < bestSum ||
+              (s === bestSum && dist[s] < bestCount)))) {
+          bestSum = s;
+          bestError = error;
+          bestCount = dist[s];
+        }
+      }
+
+      const counts = new Map();
+      let cursor = bestSum;
+      for (let ci = chunks.length - 1; ci >= 0 && cursor > 0; ci--) {
+        if (used[ci * stride + cursor]) {
+          const chunk = chunks[ci];
+          counts.set(chunk.entryIndex, (counts.get(chunk.entryIndex) || 0) + chunk.take);
+          cursor -= chunk.weightUnits;
+        }
+      }
+
+      const plates = [];
+      entries.forEach((entry, entryIndex) => {
+        const count = counts.get(entryIndex) || 0;
+        for (let i = 0; i < count; i++) plates.push(entry.spec);
+      });
+
+      const perSide = plates.reduce((sum, p) => sum + p.weight, 0);
+      const actual = base + perSide * 2;
+      const solution = { actual, plates, base, perSide, error: Math.abs(actual - target), target };
+
+      if (plateSolutionCache.size > 80) plateSolutionCache.clear();
+      plateSolutionCache.set(cacheKey, solution);
+      return solution;
+    }
+
+    function calculateLoad() {
+      const targetWeight = parseFloat(document.getElementById('targetWeightInput').value) || 0;
+      const collarWeight = getSelectedCollarWeight();
+      const solution = solvePlateLoad(targetWeight);
+      const actualTotal = targetWeight === 0 ? 0 : solution.actual;
+      const effectiveSideWeight = solution.perSide;
 
       document.getElementById('actualTotalWeight').innerText = actualTotal.toFixed(1).replace('.0', '');
       document.getElementById('weightPerSideText').innerText = `${effectiveSideWeight.toFixed(2).replace('.00', '')} ${currentUnit}`;
@@ -1988,8 +3300,20 @@
         diffNotice.classList.add('hidden');
       }
 
-      renderSvgBarbell(platesPerSide, collarWeight > 0 && targetWeight > 0);
-      renderBadges(platesPerSide);
+      lastRenderedLoad = {
+        total: actualTotal,
+        target: targetWeight,
+        plates: solution.plates,
+        perSide: effectiveSideWeight,
+        barId: document.getElementById('barSelect').value,
+        collarValue: collarWeight,
+        unit: currentUnit,
+        plateType: currentPlateType
+      };
+
+      renderSvgBarbell(solution.plates, collarWeight > 0 && targetWeight > 0);
+      renderBadges(solution.plates);
+      renderLoadTransition();
     }
 
     // =========================================================
@@ -2001,6 +3325,19 @@
       const centerY = 120;
       const selectedBar = getSelectedBar();
       const barType = selectedBar ? selectedBar.type : 'straight';
+
+      const sideWeight = plates.reduce((sum, p) => sum + p.weight, 0);
+      const totalWeight = getSelectedBarWeight() + getSelectedCollarWeight() + sideWeight * 2;
+      const unitLabel = currentUnit.toUpperCase();
+      const plateSummary = plates.length
+        ? Object.entries(plates.reduce((acc, p) => { acc[p.name] = (acc[p.name] || 0) + 1; return acc; }, {}))
+            .map(([name, count]) => `${count} × ${name}`).join(', ')
+        : 'sin discos';
+      const svgLabel = `Barra cargada: ${totalWeight.toFixed(1).replace('.0', '')} ${unitLabel} en total, ${sideWeight.toFixed(2).replace('.00', '')} ${unitLabel} por lado. Discos por lado: ${plateSummary}.`;
+
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', svgLabel);
+      svg.setAttribute('focusable', 'false');
 
       // Calcular el ancho real que ocupan los discos por lado
       let totalPlatesWidth = 0;
@@ -2024,6 +3361,7 @@
       svg.setAttribute('viewBox', `${viewMinX} 0 ${viewWidth} ${viewHeight}`);
 
       let svgHtml = '';
+      svgHtml += `<title>${escapeHtml(svgLabel)}</title><desc>Representación esquemática de la barra, los discos por lado y los seguros.</desc>`;
 
       // Línea de suelo proporcional
       svgHtml += `<line x1="${viewMinX - 100}" y1="220" x2="${viewMinX + viewWidth + 100}" y2="220" stroke="#737373" stroke-width="1.5" stroke-dasharray="4,4"/>`;
@@ -2130,6 +3468,7 @@
         // Lado Derecho
         svgHtml += `
           <g class="transition-all duration-200">
+            <title>${escapeHtml(plate.name)} (lado derecho)</title>
             <rect x="${currentXRight}" y="${yPos}" width="${width}" height="${height}" rx="3" class="${plateClass}" stroke-width="2"/>
             <line x1="${currentXRight + 3}" y1="${yPos + 4}" x2="${currentXRight + 3}" y2="${yPos + height - 4}" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
             ${height >= 75 ? `
@@ -2142,6 +3481,7 @@
         currentXLeft -= width;
         svgHtml += `
           <g class="transition-all duration-200">
+            <title>${escapeHtml(plate.name)} (lado izquierdo)</title>
             <rect x="${currentXLeft}" y="${yPos}" width="${width}" height="${height}" rx="3" class="${plateClass}" stroke-width="2"/>
             <line x1="${currentXLeft + width - 3}" y1="${yPos + 4}" x2="${currentXLeft + width - 3}" y2="${yPos + height - 4}" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
             ${height >= 75 ? `
@@ -2167,8 +3507,9 @@
       }
 
       if (selectedBar) {
-        svgHtml += `<text x="450" y="30" font-family="JetBrains Mono" font-size="13" font-weight="bold" fill="#64748b" text-anchor="middle">${selectedBar.short}</text>`;
+        svgHtml += `<text x="${viewMinX + viewWidth / 2}" y="30" font-family="JetBrains Mono" font-size="13" font-weight="bold" fill="#64748b" text-anchor="middle">${escapeHtml(selectedBar.short)}</text>`;
       }
+      svgHtml += `<text x="${viewMinX + viewWidth / 2}" y="226" font-family="JetBrains Mono" font-size="11" font-weight="bold" fill="#64748b" text-anchor="middle">${totalWeight.toFixed(1).replace('.0', '')} ${unitLabel} total · ${sideWeight.toFixed(2).replace('.00', '')} ${unitLabel} por lado</text>`;
 
       svg.innerHTML = svgHtml;
     }
@@ -2232,6 +3573,110 @@
       ta.select();
       try { document.execCommand('copy'); done(); } catch (e) { /* sin permisos */ }
       document.body.removeChild(ta);
+    }
+
+    /* =========================================================
+       FASE 3 · TRANSICIÓN DE DISCOS
+       Compara la carga fijada con la carga actual y muestra qué
+       discos hay que quitar y cuáles poner por lado.
+       ========================================================= */
+    function plateCountMap(plates) {
+      const map = new Map();
+      (plates || []).forEach(p => {
+        const key = `${p.weight}|${p.name}`;
+        const entry = map.get(key) || { weight: p.weight, name: p.name, color: p.color, count: 0 };
+        entry.count++;
+        map.set(key, entry);
+      });
+      return map;
+    }
+
+    function renderLoadTransition() {
+      const summary = document.getElementById('transitionSummary');
+      const details = document.getElementById('transitionDetails');
+      const clearBtn = document.getElementById('clearTransitionBtn');
+      if (!summary || !details) return;
+
+      if (!committedLoad) {
+        summary.textContent = 'Fija la carga actual y luego introduce la nueva para ver qué discos quitar y poner.';
+        details.classList.add('hidden');
+        details.innerHTML = '';
+        if (clearBtn) clearBtn.classList.add('hidden');
+        return;
+      }
+
+      if (clearBtn) clearBtn.classList.remove('hidden');
+
+      const fromTotal = committedLoad.total;
+      const toTotal = lastRenderedLoad ? lastRenderedLoad.total : committedLoad.total;
+      const delta = Math.round((toTotal - fromTotal) * 100) / 100;
+      const unit = currentUnit.toUpperCase();
+      const deltaText = delta === 0 ? 'sin cambio de peso total' : `${delta > 0 ? '+' : ''}${delta.toFixed(2).replace(/\.?0+$/, '')} ${unit}`;
+      summary.innerHTML = `De <span class="font-bold text-neutral-800 dark:text-neutral-200">${fromTotal.toFixed(1).replace('.0', '')} ${unit}</span> a <span class="font-bold text-neutral-800 dark:text-neutral-200">${toTotal.toFixed(1).replace('.0', '')} ${unit}</span> · ${escapeHtml(deltaText)}`;
+
+      const from = plateCountMap(committedLoad.plates);
+      const to = plateCountMap(lastRenderedLoad ? lastRenderedLoad.plates : []);
+
+      const remove = [];
+      const add = [];
+      from.forEach((item, key) => {
+        const target = to.get(key);
+        const diff = item.count - (target ? target.count : 0);
+        if (diff > 0) remove.push({ ...item, count: diff });
+      });
+      to.forEach((item, key) => {
+        const source = from.get(key);
+        const diff = item.count - (source ? source.count : 0);
+        if (diff > 0) add.push({ ...item, count: diff });
+      });
+
+      const hint = (committedLoad.barId !== (lastRenderedLoad ? lastRenderedLoad.barId : committedLoad.barId) ||
+                    committedLoad.collarValue !== (lastRenderedLoad ? lastRenderedLoad.collarValue : committedLoad.collarValue))
+        ? `<div class="sm:col-span-2 text-[11px] text-amber-600 dark:text-amber-400">⚠️ También cambió la barra o los seguros: revisa la base antes de contar discos.</div>`
+        : '';
+
+      const chip = (item, tone) => {
+        const colorClass = tone === 'remove'
+          ? 'border-rose-400/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'
+          : 'border-emerald-400/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400';
+        const symbol = tone === 'remove' ? '−' : '+';
+        return `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border ${colorClass} text-[11px] font-bold font-mono-num">${symbol}${item.count} × ${escapeHtml(item.name)}</span>`;
+      };
+
+      const noneText = '<span class="text-[11px] text-neutral-400 italic">Nada que cambiar</span>';
+      details.innerHTML = `
+        <div>
+          <div class="text-[10px] font-black uppercase tracking-wider text-rose-500 mb-1.5">Quitar por lado</div>
+          <div class="flex flex-wrap gap-1.5">${remove.length ? remove.map(i => chip(i, 'remove')).join('') : noneText}</div>
+        </div>
+        <div>
+          <div class="text-[10px] font-black uppercase tracking-wider text-emerald-500 mb-1.5">Poner por lado</div>
+          <div class="flex flex-wrap gap-1.5">${add.length ? add.map(i => chip(i, 'add')).join('') : noneText}</div>
+        </div>
+        ${hint}`;
+      details.classList.remove('hidden');
+    }
+
+    function commitCurrentLoad() {
+      if (!lastRenderedLoad || lastRenderedLoad.target <= 0) {
+        showToast('Introduce primero una carga objetivo válida.', 'error');
+        return;
+      }
+      committedLoad = {
+        total: lastRenderedLoad.total,
+        barId: lastRenderedLoad.barId,
+        collarValue: lastRenderedLoad.collarValue,
+        plates: lastRenderedLoad.plates.slice(),
+        unit: lastRenderedLoad.unit
+      };
+      renderLoadTransition();
+      showToast(`Carga fijada: ${committedLoad.total.toFixed(1).replace('.0', '')} ${currentUnit.toUpperCase()}`);
+    }
+
+    function clearCommittedLoad() {
+      committedLoad = null;
+      renderLoadTransition();
+      showToast('Modo transición reiniciado.');
     }
 
     function setEffortMode(mode) {
@@ -2415,6 +3860,7 @@
       grid.innerHTML = '';
 
       if (base1rm <= 0) {
+        lastProgressionExport = null;
         grid.innerHTML = `<div class="col-span-full py-8 text-center text-neutral-400 text-sm">Ingresa un 1RM base mayor a 0 para generar las sesiones.</div>`;
         return;
       }
@@ -2473,8 +3919,22 @@
         }
       }
 
+      lastProgressionExport = {
+        methodLabel: getProgressionMethodLabel(),
+        base1rm,
+        unit: currentUnit,
+        cards: []
+      };
+
       cardsData.forEach(card => {
         const targetW = Math.round(card.rawWeight * 2) / 2;
+        lastProgressionExport.cards.push({
+          title: card.title,
+          badge: card.badge.replace(/&times;/g, '×'),
+          reps: card.repsText.replace(/&times;/g, '×'),
+          weight: targetW,
+          note: card.note
+        });
         const div = document.createElement('div');
         div.className = `p-4 rounded-xl border transition-all flex flex-col justify-between ${
           card.highlight 
@@ -2543,6 +4003,8 @@
       const sq = parseFloat(document.getElementById('dotsSquatInput').value) || 0;
       const bp = parseFloat(document.getElementById('dotsBenchInput').value) || 0;
       const dl = parseFloat(document.getElementById('dotsDeadliftInput').value) || 0;
+
+      renderAttemptPlanner();
 
       const total = sq + bp + dl;
       document.getElementById('dotsTotalDisplay').innerText = total.toFixed(1);
@@ -2631,8 +4093,93 @@
       }
     }
 
-    function syncEvalBodyweight(source) {
-      const evalInput = document.getElementById('evalBodyweight');
+    /* =========================================================
+       FASE 3 · PLANIFICADOR DE INTENTOS
+       Genera 3 intentos por movimiento a partir de las mejores
+       marcas y de una estrategia de riesgo seleccionable.
+       ========================================================= */
+    const ATTEMPT_STRATEGIES = {
+      conservative: { label: 'Conservador', percents: [0.90, 0.96, 1.00] },
+      standard: { label: 'Estándar', percents: [0.92, 0.97, 1.02] },
+      aggressive: { label: 'Agresivo', percents: [0.94, 0.99, 1.04] }
+    };
+    let lastAttemptPlan = null;
+
+    function roundAttempt(value) {
+      const increment = currentUnit === 'kg' ? 2.5 : 5;
+      return Math.round(value / increment) * increment;
+    }
+
+    function renderAttemptPlanner() {
+      const grid = document.getElementById('attemptPlannerGrid');
+      if (!grid) return;
+      const select = document.getElementById('attemptStrategySelect');
+      const key = select ? select.value : 'standard';
+      const strategy = ATTEMPT_STRATEGIES[key] || ATTEMPT_STRATEGIES.standard;
+      const lifts = [
+        { id: 'squat', label: 'Sentadilla', short: 'SQ', value: parseFloat(document.getElementById('dotsSquatInput').value) || 0 },
+        { id: 'bench', label: 'Press de Banca', short: 'BP', value: parseFloat(document.getElementById('dotsBenchInput').value) || 0 },
+        { id: 'deadlift', label: 'Peso Muerto', short: 'DL', value: parseFloat(document.getElementById('dotsDeadliftInput').value) || 0 }
+      ];
+      const unit = currentUnit.toUpperCase();
+      const accents = {
+        squat: 'text-sky-600 dark:text-sky-400',
+        bench: 'text-pink-600 dark:text-pink-400',
+        deadlift: 'text-amber-600 dark:text-amber-400'
+      };
+
+      lastAttemptPlan = { strategy: strategy.label, unit, lifts: [] };
+
+      grid.innerHTML = lifts.map(lift => {
+        if (lift.value <= 0) {
+          return `<div class="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-3">
+            <div class="text-[11px] font-black uppercase tracking-wider ${accents[lift.id]} mb-2">${lift.short} · ${lift.label}</div>
+            <div class="text-[11px] text-neutral-400 italic">Introduce tu mejor marca para generar los intentos.</div>
+          </div>`;
+        }
+        const attempts = strategy.percents.map((pct, i) => ({
+          number: i + 1,
+          percent: Math.round(pct * 100),
+          weight: roundAttempt(lift.value * pct)
+        }));
+        lastAttemptPlan.lifts.push({ label: lift.label, short: lift.short, attempts });
+        return `<div class="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-3">
+          <div class="flex items-baseline justify-between mb-2">
+            <span class="text-[11px] font-black uppercase tracking-wider ${accents[lift.id]}">${lift.short} · ${lift.label}</span>
+            <span class="text-[10px] text-neutral-400 font-mono-num">ref. ${lift.value.toFixed(1).replace('.0', '')} ${unit}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            ${attempts.map(a => `<div class="rounded-lg bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-1.5 py-2 text-center">
+              <div class="text-[9px] font-bold uppercase tracking-wider text-neutral-400">Intento ${a.number}</div>
+              <div class="text-sm font-black font-mono-num text-neutral-900 dark:text-white">${a.weight}</div>
+              <div class="text-[9px] text-neutral-400 font-mono-num">${a.percent}%</div>
+            </div>`).join('')}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function buildAttemptPlanText() {
+      if (!lastAttemptPlan || !lastAttemptPlan.lifts.length) return '';
+      const lines = [`🎯 IronForge Barbell — Plan de intentos (${lastAttemptPlan.strategy})`];
+      lastAttemptPlan.lifts.forEach(lift => {
+        lines.push(`${lift.short} · ${lift.label}: ${lift.attempts.map(a => `${a.weight} ${lastAttemptPlan.unit}`).join(' / ')}`);
+      });
+      return lines.join('\n');
+    }
+
+    function copyAttemptPlan() {
+      const text = buildAttemptPlanText();
+      if (!text) {
+        showToast('Introduce al menos una marca para generar el plan.', 'error');
+        return;
+      }
+      copyToClipboard(text)
+        .then(() => showToast('Plan de intentos copiado.'))
+        .catch(() => showToast('No se pudo copiar el plan.', 'error'));
+    }
+
+    function syncEvalBodyweight(source) {      const evalInput = document.getElementById('evalBodyweight');
       const pointsInput = document.getElementById('dotsBwInput');
       if (!evalInput || !pointsInput) return;
       if (source === 'eval') {
@@ -3062,6 +4609,13 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
+
+      const hashPrefix = { exercise: 'ejercicio', bar: 'barra', equipment: 'implemento' }[type];
+      if (hashPrefix) {
+        try { history.replaceState(null, '', `#${hashPrefix}=${encodeURIComponent(id)}`); }
+        catch (error) { /* hash no disponible */ }
+      }
+
       lucide.createIcons();
     }
 
@@ -3071,6 +4625,10 @@
       modal.classList.remove('flex');
       document.body.style.overflow = '';
       selectedLibraryItem = null;
+      if (/^#(ejercicio|barra|implemento)=/.test(location.hash)) {
+        try { history.replaceState(null, '', '#ejercicios'); }
+        catch (error) { /* hash no disponible */ }
+      }
     }
 
     function useExerciseFromLibrary(id) {
@@ -3105,22 +4663,8 @@
        CALENTAMIENTO Y COMPARATIVA DE FÓRMULAS DE 1RM
        ========================================================= */
     function computePlateSolution(target) {
-      const barWeight = getSelectedBarWeight();
-      const collarWeight = getSelectedCollarWeight();
-      const base = barWeight + collarWeight;
-      const perSide = Math.max(0, (target - base) / 2);
-      const specs = getActivePlateSpecs().filter(p => p.enabled);
-      const plates = [];
-      let remaining = perSide;
-      for (const plate of specs) {
-        while (remaining >= plate.weight - 0.001) {
-          plates.push(plate);
-          remaining -= plate.weight;
-        }
-      }
-      const effectiveSide = plates.reduce((acc, p) => acc + p.weight, 0);
-      const actual = target === 0 ? 0 : base + effectiveSide * 2;
-      return { actual, plates, base, perSide: effectiveSide };
+      const solution = solvePlateLoad(target);
+      return { actual: solution.actual, plates: solution.plates, base: solution.base, perSide: solution.perSide };
     }
 
     function calculateWarmup() {

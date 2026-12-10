@@ -1163,6 +1163,11 @@
       </div>
 
       <div class="p-4 sm:p-6">
+        <div id="libraryPrompt" class="py-12 text-center text-sm text-neutral-500 dark:text-neutral-400">
+          <div class="text-3xl mb-3">👆</div>
+          <p class="font-semibold text-neutral-700 dark:text-neutral-300">Selecciona una categoría para ver los ejercicios</p>
+          <p class="text-xs mt-1">También puedes escribir en el buscador.</p>
+        </div>
         <div id="libraryResults" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
         <div id="libraryEmpty" class="hidden py-14 text-center text-sm text-neutral-400">No se encontraron resultados con esos filtros.</div>
       </div>
@@ -1667,7 +1672,7 @@
     let lastProgressionExport = null;
     let dotsGender = 'male';
     let currentLibraryTab = 'exercises';
-    let currentLibraryCategory = 'all';
+    let currentLibraryCategory = ''; // '' = sin filtro (muestra todo, sin chip activo)
     let selectedLibraryItem = null;
 
     const STORAGE_KEY = 'ironforge-barbell-state-v1';
@@ -4392,7 +4397,7 @@
       document.getElementById('libTabExercises').className = tab === 'exercises' ? active : inactive;
       document.getElementById('libTabEquipment').className = tab === 'equipment' ? active : inactive;
       document.getElementById('libTabBars').className = tab === 'bars' ? active : inactive;
-      currentLibraryCategory = 'all';
+      currentLibraryCategory = ''; // por defecto: nada seleccionado
       document.getElementById('libraryEquipFilter').classList.toggle('hidden', tab !== 'exercises');
       renderLibraryChips();
       renderLibrary();
@@ -4400,7 +4405,8 @@
     }
 
     function setLibraryCategory(id) {
-      currentLibraryCategory = id;
+      // Toggle: clic en el chip activo lo deselecciona (vuelve a "todo" sin marcar)
+      currentLibraryCategory = (currentLibraryCategory === id) ? '' : id;
       renderLibraryChips();
       renderLibrary();
       saveState();
@@ -4410,13 +4416,14 @@
       const wrap = document.getElementById('libraryChips');
       let chips = [];
       if (currentLibraryTab === 'exercises') {
-        chips = EXERCISE_CATEGORIES.map(c => ({ id:c.id, label:`${c.icon} ${c.label}`, count: c.id === 'all' ? EXERCISES.length : EXERCISES.filter(e => e.category === c.id).length }));
+        // Sin chip "all": por defecto no hay nada seleccionado y se ve todo.
+        chips = EXERCISE_CATEGORIES.filter(c => c.id !== 'all').map(c => ({ id:c.id, label:`${c.icon} ${c.label}`, count: EXERCISES.filter(e => e.category === c.id).length }));
       } else if (currentLibraryTab === 'equipment') {
         const cats = [...new Set(GYM_EQUIPMENT.map(e => e.cat))];
-        chips = [{ id:'all', label:'Todo', count:GYM_EQUIPMENT.length }].concat(cats.map(c => ({ id:c, label:c, count:GYM_EQUIPMENT.filter(e => e.cat === c).length })));
+        chips = cats.map(c => ({ id:c, label:c, count:GYM_EQUIPMENT.filter(e => e.cat === c).length }));
       } else {
         const groups = { competencia:'Competencia', entrenamiento:'Entrenamiento', especial:'Barras especiales', strongman:'Strongman' };
-        chips = [{ id:'all', label:'Todas', count:GYM_BARS.length }].concat(Object.keys(groups).map(g => ({ id:g, label:groups[g], count:GYM_BARS.filter(b => b.group === g).length })));
+        chips = Object.keys(groups).map(g => ({ id:g, label:groups[g], count:GYM_BARS.filter(b => b.group === g).length }));
       }
       wrap.innerHTML = chips.map(c => {
         const active = currentLibraryCategory === c.id;
@@ -4451,10 +4458,12 @@
       const counts = document.getElementById('libraryCounts');
       let html = '', count = 0;
 
+      // Por defecto no se muestra nada: el usuario debe seleccionar un filtro (o buscar).
+      const hasSelection = !!(query || currentLibraryCategory || equipFilter !== 'all');
+
       if (currentLibraryTab === 'exercises') {
-        const cat = EXERCISE_CATEGORIES.find(c => c.id === currentLibraryCategory);
-        const list = EXERCISES.filter(e => {
-          const matchCat = currentLibraryCategory === 'all' || e.category === currentLibraryCategory;
+        const list = !hasSelection ? [] : EXERCISES.filter(e => {
+          const matchCat = !currentLibraryCategory || currentLibraryCategory === 'all' || e.category === currentLibraryCategory;
           const matchEquip = equipFilter === 'all' || e.equipment === equipFilter;
           const hay = `${e.name} ${e.en} ${e.muscles} ${e.secondary} ${getEquipmentName(e.equipment)} ${e.tip}`.toLowerCase();
           return matchCat && matchEquip && (!query || hay.includes(query));
@@ -4480,8 +4489,8 @@
           </div>`;
         }).join('');
       } else if (currentLibraryTab === 'equipment') {
-        const list = GYM_EQUIPMENT.filter(e => {
-          const matchCat = currentLibraryCategory === 'all' || e.cat === currentLibraryCategory;
+        const list = !hasSelection ? [] : GYM_EQUIPMENT.filter(e => {
+          const matchCat = !currentLibraryCategory || currentLibraryCategory === 'all' || e.cat === currentLibraryCategory;
           const hay = `${e.name} ${e.cat} ${e.desc} ${e.weight}`.toLowerCase();
           return matchCat && (!query || hay.includes(query));
         });
@@ -4496,8 +4505,8 @@
         </div>`).join('');
       } else {
         const groupNames = { competencia:'Competencia', entrenamiento:'Entrenamiento', especial:'Barras especiales', strongman:'Strongman' };
-        const list = GYM_BARS.filter(b => {
-          const matchCat = currentLibraryCategory === 'all' || b.group === currentLibraryCategory;
+        const list = !hasSelection ? [] : GYM_BARS.filter(b => {
+          const matchCat = !currentLibraryCategory || currentLibraryCategory === 'all' || b.group === currentLibraryCategory;
           const hay = `${b.name} ${b.short} ${b.use} ${b.desc} ${groupNames[b.group]}`.toLowerCase();
           return matchCat && (!query || hay.includes(query));
         });
@@ -4517,7 +4526,10 @@
       }
 
       results.innerHTML = html;
-      empty.classList.toggle('hidden', count > 0);
+      const prompt = document.getElementById('libraryPrompt');
+      if (prompt) prompt.classList.toggle('hidden', hasSelection);
+      empty.textContent = hasSelection ? 'No se encontraron resultados con esos filtros.' : 'Selecciona una categoría o busca algo para ver resultados.';
+      empty.classList.toggle('hidden', hasSelection ? count > 0 : false);
       lucide.createIcons();
     }
 

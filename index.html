@@ -137,7 +137,7 @@
             "name": "¿Cómo se calcula la carga de la barra?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "La app resta el peso de la barra y de los seguros al objetivo, divide el resultado entre las dos mangas y reparte los discos habilitados de mayor a menor peso. Si el inventario no permite el peso exacto, muestra la carga real más cercana marcada como ajustada al inventario."
+              "text": "La app resta el peso de la barra y de los seguros al objetivo, divide el resultado entre las dos mangas y busca la combinación con la menor cantidad de discos posible, empezando por los discos grandes. Solo añade microdiscos cuando realmente mejoran la precisión. Si el inventario no permite el peso exacto, muestra la carga real más cercana marcada como ajustada al inventario."
             }
           },
           {
@@ -414,8 +414,8 @@
       <details class="info-details">
         <summary>¿Cómo se calcula la carga de la barra?</summary>
         <div class="info-details__body">
-          <p>La app resta el peso de la barra y de los seguros al objetivo, divide el resultado entre las dos mangas y reparte los discos habilitados de mayor a menor peso. Si tu inventario no permite el peso exacto, muestra la carga real más cercana y la marca con el aviso <strong>“Ajustado al inventario”</strong>.</p>
-          <p><strong>Ejemplo:</strong> para 100 kg con una barra olímpica de 20 kg y seguros de competición de 5 kg el par, quedan 37,5 kg por manga. La app busca la combinación de discos que más se acerque a esa cifra sin superar el límite de 600 kg de la barra.</p>
+          <p>La app resta el peso de la barra y de los seguros al objetivo, divide el resultado entre las dos mangas y busca la combinación que use <strong>la menor cantidad de discos posible</strong>, empezando por los discos grandes de tu inventario. Solo añade discos pequeños o microdiscos cuando de verdad mejoran la precisión; nunca apila todos los tamaños solo para clavar un peso raro. Si tu inventario no permite el peso exacto, muestra la carga real más cercana y la marca con el aviso <strong>“Ajustado al inventario”</strong>.</p>
+          <p><strong>Ejemplo:</strong> para 179 kg con una barra olímpica de 20 kg quedan 79,5 kg por manga. En vez de usar 9 discos (25 + 20 + 15 + 10 + 5 + 2,5 + 1,25 + 0,5 + 0,25), la app elige <strong>3 × 25 kg + 1 × 5 kg</strong> por manga si son discos IPF de powerlifting, o <strong>4 × 20 kg</strong> por manga en un gym comercial. Muestra 180 kg como carga real ajustada.</p>
         </div>
       </details>
     </section>
@@ -2554,43 +2554,46 @@
       lucide.createIcons();
     }
 
+    // count = discos disponibles POR LADO. Un gym real tiene varios discos del
+    // mismo peso; así el solver puede usar, por ejemplo, 3 × 25 kg en vez de
+    // encadenar todos los tamaños pequeños para llegar al peso.
     const PLATE_SPECS_KG = [
-      { weight: 25,   color: 'red',    name: '25 kg',   height: 190, widthIpf: 18, widthComm: 28, enabled: true, isIpfOnly: true },
-      { weight: 20,   color: 'blue',   name: '20 kg',   height: 190, widthIpf: 16, widthComm: 26, enabled: true, isIpfOnly: false },
-      { weight: 15,   color: 'yellow', name: '15 kg',   height: 165, widthIpf: 14, widthComm: 22, enabled: true, isIpfOnly: false },
-      { weight: 10,   color: 'green',  name: '10 kg',   height: 140, widthIpf: 12, widthComm: 18, enabled: true, isIpfOnly: false },
-      { weight: 5,    color: 'white',  name: '5 kg',    height: 105, widthIpf: 10, widthComm: 15, enabled: true, isIpfOnly: false },
-      { weight: 2.5,  color: 'black',  name: '2.5 kg',  height: 85,  widthIpf: 9,  widthComm: 13, enabled: true, isIpfOnly: false },
-      { weight: 1.25, color: 'chrome', name: '1.25 kg', height: 70,  widthIpf: 8,  widthComm: 11, enabled: true, isIpfOnly: false },
-      { weight: 0.5,  color: 'chrome', name: '0.5 kg',  height: 55,  widthIpf: 6,  widthComm: 8,  enabled: true, isIpfOnly: true },
-      { weight: 0.25, color: 'chrome', name: '0.25 kg', height: 45,  widthIpf: 5,  widthComm: 7,  enabled: true, isIpfOnly: true },
+      { weight: 25,   color: 'red',    name: '25 kg',   height: 190, widthIpf: 18, widthComm: 28, enabled: true, isIpfOnly: true,  count: 6 },
+      { weight: 20,   color: 'blue',   name: '20 kg',   height: 190, widthIpf: 16, widthComm: 26, enabled: true, isIpfOnly: false, count: 6 },
+      { weight: 15,   color: 'yellow', name: '15 kg',   height: 165, widthIpf: 14, widthComm: 22, enabled: true, isIpfOnly: false, count: 3 },
+      { weight: 10,   color: 'green',  name: '10 kg',   height: 140, widthIpf: 12, widthComm: 18, enabled: true, isIpfOnly: false, count: 3 },
+      { weight: 5,    color: 'white',  name: '5 kg',    height: 105, widthIpf: 10, widthComm: 15, enabled: true, isIpfOnly: false, count: 2 },
+      { weight: 2.5,  color: 'black',  name: '2.5 kg',  height: 85,  widthIpf: 9,  widthComm: 13, enabled: true, isIpfOnly: false, count: 2 },
+      { weight: 1.25, color: 'chrome', name: '1.25 kg', height: 70,  widthIpf: 8,  widthComm: 11, enabled: true, isIpfOnly: false, count: 2 },
+      { weight: 0.5,  color: 'chrome', name: '0.5 kg',  height: 55,  widthIpf: 6,  widthComm: 8,  enabled: true, isIpfOnly: true,  count: 2 },
+      { weight: 0.25, color: 'chrome', name: '0.25 kg', height: 45,  widthIpf: 5,  widthComm: 7,  enabled: true, isIpfOnly: true,  count: 2 },
     ];
 
     const PLATE_SPECS_LB = [
-      { weight: 55,   color: 'red',    name: '55 lb',   height: 190, widthIpf: 18, widthComm: 28, enabled: true, isIpfOnly: true },
-      { weight: 45,   color: 'blue',   name: '45 lb',   height: 190, widthIpf: 17, widthComm: 26, enabled: true, isIpfOnly: false },
-      { weight: 35,   color: 'yellow', name: '35 lb',   height: 165, widthIpf: 15, widthComm: 22, enabled: true, isIpfOnly: false },
-      { weight: 25,   color: 'green',  name: '25 lb',   height: 140, widthIpf: 13, widthComm: 18, enabled: true, isIpfOnly: false },
-      { weight: 10,   color: 'white',  name: '10 lb',   height: 105, widthIpf: 10, widthComm: 15, enabled: true, isIpfOnly: false },
-      { weight: 5,    color: 'black',  name: '5 lb',    height: 85,  widthIpf: 9,  widthComm: 13, enabled: true, isIpfOnly: false },
-      { weight: 2.5,  color: 'chrome', name: '2.5 lb',  height: 70,  widthIpf: 8,  widthComm: 11, enabled: true, isIpfOnly: false },
-      { weight: 1.25, color: 'chrome', name: '1.25 lb', height: 55,  widthIpf: 6,  widthComm: 8,  enabled: true, isIpfOnly: true },
+      { weight: 55,   color: 'red',    name: '55 lb',   height: 190, widthIpf: 18, widthComm: 28, enabled: true, isIpfOnly: true,  count: 4 },
+      { weight: 45,   color: 'blue',   name: '45 lb',   height: 190, widthIpf: 17, widthComm: 26, enabled: true, isIpfOnly: false, count: 6 },
+      { weight: 35,   color: 'yellow', name: '35 lb',   height: 165, widthIpf: 15, widthComm: 22, enabled: true, isIpfOnly: false, count: 3 },
+      { weight: 25,   color: 'green',  name: '25 lb',   height: 140, widthIpf: 13, widthComm: 18, enabled: true, isIpfOnly: false, count: 3 },
+      { weight: 10,   color: 'white',  name: '10 lb',   height: 105, widthIpf: 10, widthComm: 15, enabled: true, isIpfOnly: false, count: 2 },
+      { weight: 5,    color: 'black',  name: '5 lb',    height: 85,  widthIpf: 9,  widthComm: 13, enabled: true, isIpfOnly: false, count: 2 },
+      { weight: 2.5,  color: 'chrome', name: '2.5 lb',  height: 70,  widthIpf: 8,  widthComm: 11, enabled: true, isIpfOnly: false, count: 2 },
+      { weight: 1.25, color: 'chrome', name: '1.25 lb', height: 55,  widthIpf: 6,  widthComm: 8,  enabled: true, isIpfOnly: true,  count: 1 },
     ];
 
     let CUSTOM_PLATES_KG = [
-      { weight: 20.4, color: 'custom-purple', name: '20.4 kg (45 lb aprox)', height: 190, widthIpf: 24, widthComm: 26, enabled: true },
-      { weight: 11.2, color: 'custom-teal',   name: '11.2 kg (25 lb aprox)', height: 145, widthIpf: 18, widthComm: 20, enabled: true },
-      { weight: 10.4, color: 'custom-orange', name: '10.4 kg',               height: 140, widthIpf: 16, widthComm: 18, enabled: true },
-      { weight: 5.0,  color: 'white',         name: '5.0 kg',                height: 105, widthIpf: 10, widthComm: 14, enabled: true },
-      { weight: 2.5,  color: 'black',         name: '2.5 kg',                height: 85,  widthIpf: 9,  widthComm: 12, enabled: true },
-      { weight: 1.25, color: 'chrome',        name: '1.25 kg',               height: 70,  widthIpf: 8,  widthComm: 10, enabled: true }
+      { weight: 20.4, color: 'custom-purple', name: '20.4 kg (45 lb aprox)', height: 190, widthIpf: 24, widthComm: 26, enabled: true, count: 4 },
+      { weight: 11.2, color: 'custom-teal',   name: '11.2 kg (25 lb aprox)', height: 145, widthIpf: 18, widthComm: 20, enabled: true, count: 2 },
+      { weight: 10.4, color: 'custom-orange', name: '10.4 kg',               height: 140, widthIpf: 16, widthComm: 18, enabled: true, count: 2 },
+      { weight: 5.0,  color: 'white',         name: '5.0 kg',                height: 105, widthIpf: 10, widthComm: 14, enabled: true, count: 2 },
+      { weight: 2.5,  color: 'black',         name: '2.5 kg',                height: 85,  widthIpf: 9,  widthComm: 12, enabled: true, count: 2 },
+      { weight: 1.25, color: 'chrome',        name: '1.25 kg',               height: 70,  widthIpf: 8,  widthComm: 10, enabled: true, count: 2 }
     ];
 
     let CUSTOM_PLATES_LB = [
-      { weight: 45.0, color: 'blue',          name: '45 lb',                 height: 190, widthIpf: 24, widthComm: 26, enabled: true },
-      { weight: 44.0, color: 'custom-purple', name: '44 lb (20 kg)',         height: 190, widthIpf: 22, widthComm: 25, enabled: true },
-      { weight: 35.0, color: 'yellow',        name: '35 lb',                 height: 165, widthIpf: 18, widthComm: 22, enabled: true },
-      { weight: 2.5,  color: 'chrome',        name: '2.5 lb',                height: 70,  widthIpf: 8,  widthComm: 10, enabled: true }
+      { weight: 45.0, color: 'blue',          name: '45 lb',                 height: 190, widthIpf: 24, widthComm: 26, enabled: true, count: 4 },
+      { weight: 44.0, color: 'custom-purple', name: '44 lb (20 kg)',         height: 190, widthIpf: 22, widthComm: 25, enabled: true, count: 4 },
+      { weight: 35.0, color: 'yellow',        name: '35 lb',                 height: 165, widthIpf: 18, widthComm: 22, enabled: true, count: 2 },
+      { weight: 2.5,  color: 'chrome',        name: '2.5 lb',                height: 70,  widthIpf: 8,  widthComm: 10, enabled: true, count: 2 }
     ];
 
     const RTS_PERCENTAGES = {
@@ -2725,8 +2728,12 @@
         if (s.libraryCategory) currentLibraryCategory = s.libraryCategory;
         if (Array.isArray(s.ipfKg) && s.ipfKg.length === PLATE_SPECS_KG.length) PLATE_SPECS_KG.forEach((p,i) => p.enabled = s.ipfKg[i]);
         if (Array.isArray(s.ipfLb) && s.ipfLb.length === PLATE_SPECS_LB.length) PLATE_SPECS_LB.forEach((p,i) => p.enabled = s.ipfLb[i]);
-        if (Array.isArray(s.customKg) && s.customKg.length) CUSTOM_PLATES_KG = s.customKg;
-        if (Array.isArray(s.customLb) && s.customLb.length) CUSTOM_PLATES_LB = s.customLb;
+        if (Array.isArray(s.customKg) && s.customKg.length) {
+          CUSTOM_PLATES_KG = s.customKg.map(p => ({ ...p, count: Math.max(1, Math.floor(p.count || 2)) }));
+        }
+        if (Array.isArray(s.customLb) && s.customLb.length) {
+          CUSTOM_PLATES_LB = s.customLb.map(p => ({ ...p, count: Math.max(1, Math.floor(p.count || 2)) }));
+        }
         if (s.inputs) {
           Object.keys(s.inputs).forEach(id => {
             const el = document.getElementById(id);
@@ -3103,7 +3110,8 @@
         height: height,
         widthIpf: width,
         widthComm: width + 4,
-        enabled: true
+        enabled: true,
+        count: 2
       });
 
       list.sort((a, b) => b.weight - a.weight);
@@ -3125,19 +3133,19 @@
 
     function resetCustomPlatesDefault() {
       CUSTOM_PLATES_KG = [
-        { weight: 20.4, color: 'custom-purple', name: '20.4 kg (45 lb aprox)', height: 190, widthIpf: 24, widthComm: 26, enabled: true },
-        { weight: 11.2, color: 'custom-teal',   name: '11.2 kg (25 lb aprox)', height: 145, widthIpf: 18, widthComm: 20, enabled: true },
-        { weight: 10.4, color: 'custom-orange', name: '10.4 kg',               height: 140, widthIpf: 16, widthComm: 18, enabled: true },
-        { weight: 5.0,  color: 'white',         name: '5.0 kg',                height: 105, widthIpf: 10, widthComm: 14, enabled: true },
-        { weight: 2.5,  color: 'black',         name: '2.5 kg',                height: 85,  widthIpf: 9,  widthComm: 12, enabled: true },
-        { weight: 1.25, color: 'chrome',        name: '1.25 kg',               height: 70,  widthIpf: 8,  widthComm: 10, enabled: true }
+        { weight: 20.4, color: 'custom-purple', name: '20.4 kg (45 lb aprox)', height: 190, widthIpf: 24, widthComm: 26, enabled: true, count: 4 },
+        { weight: 11.2, color: 'custom-teal',   name: '11.2 kg (25 lb aprox)', height: 145, widthIpf: 18, widthComm: 20, enabled: true, count: 2 },
+        { weight: 10.4, color: 'custom-orange', name: '10.4 kg',               height: 140, widthIpf: 16, widthComm: 18, enabled: true, count: 2 },
+        { weight: 5.0,  color: 'white',         name: '5.0 kg',                height: 105, widthIpf: 10, widthComm: 14, enabled: true, count: 2 },
+        { weight: 2.5,  color: 'black',         name: '2.5 kg',                height: 85,  widthIpf: 9,  widthComm: 12, enabled: true, count: 2 },
+        { weight: 1.25, color: 'chrome',        name: '1.25 kg',               height: 70,  widthIpf: 8,  widthComm: 10, enabled: true, count: 2 }
       ];
 
       CUSTOM_PLATES_LB = [
-        { weight: 45.0, color: 'blue',          name: '45 lb',                 height: 190, widthIpf: 24, widthComm: 26, enabled: true },
-        { weight: 44.0, color: 'custom-purple', name: '44 lb (20 kg)',         height: 190, widthIpf: 22, widthComm: 25, enabled: true },
-        { weight: 35.0, color: 'yellow',        name: '35 lb',                 height: 165, widthIpf: 18, widthComm: 22, enabled: true },
-        { weight: 2.5,  color: 'chrome',        name: '2.5 lb',                height: 70,  widthIpf: 8,  widthComm: 10, enabled: true }
+        { weight: 45.0, color: 'blue',          name: '45 lb',                 height: 190, widthIpf: 24, widthComm: 26, enabled: true, count: 4 },
+        { weight: 44.0, color: 'custom-purple', name: '44 lb (20 kg)',         height: 190, widthIpf: 22, widthComm: 25, enabled: true, count: 4 },
+        { weight: 35.0, color: 'yellow',        name: '35 lb',                 height: 165, widthIpf: 18, widthComm: 22, enabled: true, count: 2 },
+        { weight: 2.5,  color: 'chrome',        name: '2.5 lb',                height: 70,  widthIpf: 8,  widthComm: 10, enabled: true, count: 2 }
       ];
 
       renderInventoryCheckboxes();
@@ -3147,9 +3155,11 @@
     }
 
     /* =========================================================
-       FASE 3 · SOLVER EXACTO DE DISCOS
-       Programación dinámica: minimiza el error al objetivo y, en
-       caso de empate, usa la menor cantidad de discos por lado.
+       FASE 3 · SOLVER DE DISCOS
+       Programación dinámica con inventario real (varios discos por
+       peso). Prioriza usar la menor cantidad de discos: cada disco
+       extra "cuesta" 1 kg de precisión, así que nunca apila todos
+       los tamaños pequeños solo para clavar un peso raro.
        ========================================================= */
     const plateSolutionCache = new Map();
     let lastRenderedLoad = null;
@@ -3181,10 +3191,13 @@
       if (targetUnits > 120000) {
         const greedy = [];
         let remaining = perSideTarget;
-        specs.forEach(p => {
-          while (remaining >= p.weight - 0.001) {
+        [...specs].sort((a, b) => b.weight - a.weight).forEach(p => {
+          const available = Math.max(1, Math.floor(p.count || 1));
+          let usedCount = 0;
+          while (usedCount < available && remaining >= p.weight - 0.001) {
             greedy.push(p);
             remaining -= p.weight;
+            usedCount++;
           }
         });
         const perSide = greedy.reduce((sum, p) => sum + p.weight, 0);
@@ -3192,13 +3205,15 @@
         return { actual, plates: greedy, base, perSide, error: Math.abs(actual - target), target };
       }
 
+      // Inventario real: cada peso tiene varias unidades por lado.
       const byWeight = new Map();
       specs.forEach(p => {
         const weightUnits = Math.round(p.weight * scale);
         if (weightUnits <= 0) return;
+        const available = Math.max(1, Math.floor(p.count || 1));
         const entry = byWeight.get(weightUnits);
-        if (entry) entry.count++;
-        else byWeight.set(weightUnits, { weightUnits, count: 1, spec: p });
+        if (entry) entry.count += available;
+        else byWeight.set(weightUnits, { weightUnits, count: available, spec: p });
       });
 
       const entries = [...byWeight.values()].sort((a, b) => b.weightUnits - a.weightUnits);
@@ -3214,19 +3229,27 @@
         let block = 1;
         while (remaining > 0) {
           const take = Math.min(block, remaining);
-          chunks.push({ weightUnits: entry.weightUnits * take, take, entryIndex });
+          chunks.push({ weightUnits: entry.weightUnits * take, take, unitWeight: entry.weightUnits, entryIndex });
           remaining -= take;
           block *= 2;
         }
       });
 
       const maxPlateUnits = entries[0].weightUnits;
-      const maxSum = targetUnits + maxPlateUnits;
+      // Solo exploramos pesos cercanos al objetivo (no hace falta simular
+      // toda la capacidad del rack para encontrar la mejor carga).
+      const capacityUnits = entries.reduce((sum, e) => sum + e.weightUnits * e.count, 0);
+      const maxSum = Math.max(0, Math.min(capacityUnits, targetUnits + maxPlateUnits * 2));
       const stride = maxSum + 1;
       const INF = 0x3fffffff;
       const dist = new Int32Array(stride);
       dist.fill(INF);
       dist[0] = 0;
+      // Desempate secundario: para el mismo número de discos, prefiere los
+      // discos más grandes (25 kg antes que 20, 20 antes que 15...).
+      const heavy = new Float64Array(stride);
+      heavy.fill(-1);
+      heavy[0] = 0;
       const used = new Uint8Array(stride * chunks.length);
 
       for (let ci = 0; ci < chunks.length; ci++) {
@@ -3236,25 +3259,41 @@
           const previous = dist[s - chunk.weightUnits];
           if (previous === INF) continue;
           const candidate = previous + chunk.take;
-          if (candidate < dist[s]) {
+          const candidateHeavy = heavy[s - chunk.weightUnits] +
+            chunk.take * chunk.unitWeight * chunk.unitWeight;
+          if (candidate < dist[s] ||
+              (candidate === dist[s] && candidateHeavy > heavy[s])) {
             dist[s] = candidate;
+            heavy[s] = candidateHeavy;
             used[offset + s] = 1;
           }
         }
       }
 
+      // Coste = 0,49 kg de precisión por cada disco usado + error real (kg).
+      // Un disco solo entra si mejora la carga en al menos 0,5 kg por lado,
+      // así que nunca se apilan microdiscos solo para clavar un peso raro:
+      // 4 discos con 1 kg de diferencia ganan a 9 discos exactos.
+      const PLATE_COST_UNITS = Math.round(0.49 * scale);
       let bestSum = -1;
-      let bestError = Infinity;
+      let bestScore = Infinity;
       let bestCount = Infinity;
+      let bestError = Infinity;
+      let bestHeavy = -1;
       for (let s = 0; s <= maxSum; s++) {
         if (dist[s] === INF) continue;
-        const error = Math.abs(s - targetUnits);
-        if (error < bestError ||
-            (error === bestError && (bestSum === -1 || s < bestSum ||
-              (s === bestSum && dist[s] < bestCount)))) {
+        const errorUnits = Math.abs(s - targetUnits);
+        const score = dist[s] * PLATE_COST_UNITS + errorUnits;
+        if (score < bestScore ||
+            (score === bestScore && (dist[s] < bestCount ||
+              (dist[s] === bestCount && (errorUnits < bestError ||
+                (errorUnits === bestError && (heavy[s] > bestHeavy ||
+                  (heavy[s] === bestHeavy && (bestSum === -1 || s < bestSum))))))))) {
           bestSum = s;
-          bestError = error;
+          bestScore = score;
           bestCount = dist[s];
+          bestError = errorUnits;
+          bestHeavy = heavy[s];
         }
       }
 
